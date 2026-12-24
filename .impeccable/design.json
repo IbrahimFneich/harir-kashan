@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T10:56:06.634Z",
+  "title": "Design System: Harir Kashan",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Logo Wine",
+        "canonical": "#4d0d19",
+        "tonalRamp": [
+          "oklch(15% 0.056 15.5)",
+          "oklch(26% 0.080 15.5)",
+          "oklch(38% 0.094 15.5)",
+          "oklch(49% 0.094 15.5)",
+          "oklch(61% 0.094 15.5)",
+          "oklch(72% 0.080 15.5)",
+          "oklch(84% 0.052 15.5)",
+          "oklch(95% 0.023 15.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Gold Cream",
+        "canonical": "#f3dfb4",
+        "tonalRamp": [
+          "oklch(15% 0.036 86.0)",
+          "oklch(26% 0.051 86.0)",
+          "oklch(38% 0.060 86.0)",
+          "oklch(49% 0.060 86.0)",
+          "oklch(61% 0.060 86.0)",
+          "oklch(72% 0.051 86.0)",
+          "oklch(84% 0.033 86.0)",
+          "oklch(95% 0.015 86.0)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Logo Gold",
+        "canonical": "#e9b54a",
+        "tonalRamp": [
+          "oklch(15% 0.081 82.4)",
+          "oklch(26% 0.115 82.4)",
+          "oklch(38% 0.136 82.4)",
+          "oklch(49% 0.136 82.4)",
+          "oklch(61% 0.136 82.4)",
+          "oklch(72% 0.115 82.4)",
+          "oklch(84% 0.075 82.4)",
+          "oklch(95% 0.034 82.4)"
+        ]
+      },
+      "thread": {
+        "role": "neutral",
+        "displayName": "Fringe Thread",
+        "canonical": "#f1ead9",
+        "tonalRamp": [
+          "oklch(15% 0.014 88.2)",
+          "oklch(26% 0.020 88.2)",
+          "oklch(38% 0.024 88.2)",
+          "oklch(49% 0.024 88.2)",
+          "oklch(61% 0.024 88.2)",
+          "oklch(72% 0.020 88.2)",
+          "oklch(84% 0.013 88.2)",
+          "oklch(95% 0.006 88.2)"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen Back",
+        "canonical": "#dccfae",
+        "tonalRamp": [
+          "oklch(15% 0.028 89.1)",
+          "oklch(26% 0.039 89.1)",
+          "oklch(38% 0.046 89.1)",
+          "oklch(49% 0.046 89.1)",
+          "oklch(61% 0.046 89.1)",
+          "oklch(72% 0.039 89.1)",
+          "oklch(84% 0.025 89.1)",
+          "oklch(95% 0.012 89.1)"
+        ]
+      },
+      "rack-ground": {
+        "role": "section ground",
+        "displayName": "Rack Cream",
+        "canonical": "#efe3c8",
+        "tonalRamp": [
+          "oklch(15% 0.023 86.9)",
+          "oklch(26% 0.032 86.9)",
+          "oklch(38% 0.038 86.9)",
+          "oklch(49% 0.038 86.9)",
+          "oklch(61% 0.038 86.9)",
+          "oklch(72% 0.032 86.9)",
+          "oklch(84% 0.021 86.9)",
+          "oklch(95% 0.010 86.9)"
+        ]
+      },
+      "rack-ink": {
+        "role": "section ink",
+        "displayName": "Rack Brown",
+        "canonical": "#2a1610",
+        "tonalRamp": [
+          "oklch(15% 0.021 37.5)",
+          "oklch(26% 0.030 37.5)",
+          "oklch(38% 0.035 37.5)",
+          "oklch(49% 0.035 37.5)",
+          "oklch(61% 0.035 37.5)",
+          "oklch(72% 0.030 37.5)",
+          "oklch(84% 0.019 37.5)",
+          "oklch(95% 0.009 37.5)"
+        ]
+      },
+      "rack-accent": {
+        "role": "section accent",
+        "displayName": "Rack Red",
+        "canonical": "#8c1c26",
+        "tonalRamp": [
+          "oklch(15% 0.088 22.0)",
+          "oklch(26% 0.125 22.0)",
+          "oklch(38% 0.147 22.0)",
+          "oklch(49% 0.147 22.0)",
+          "oklch(61% 0.147 22.0)",
+          "oklch(72% 0.125 22.0)",
+          "oklch(84% 0.081 22.0)",
+          "oklch(95% 0.037 22.0)"
+        ]
+      },
+      "light-ground": {
+        "role": "section ground",
+        "displayName": "Deep Burgundy",
+        "canonical": "#2a0a10",
+        "tonalRamp": [
+          "oklch(15% 0.032 11.9)",
+          "oklch(26% 0.045 11.9)",
+          "oklch(38% 0.053 11.9)",
+          "oklch(49% 0.053 11.9)",
+          "oklch(61% 0.053 11.9)",
+          "oklch(72% 0.045 11.9)",
+          "oklch(84% 0.029 11.9)",
+          "oklch(95% 0.013 11.9)"
+        ]
+      },
+      "light-ink": {
+        "role": "section ink",
+        "displayName": "Rose Cream",
+        "canonical": "#f6e3cf",
+        "tonalRamp": [
+          "oklch(15% 0.020 68.8)",
+          "oklch(26% 0.029 68.8)",
+          "oklch(38% 0.034 68.8)",
+          "oklch(49% 0.034 68.8)",
+          "oklch(61% 0.034 68.8)",
+          "oklch(72% 0.029 68.8)",
+          "oklch(84% 0.019 68.8)",
+          "oklch(95% 0.008 68.8)"
+        ]
+      },
+      "light-accent": {
+        "role": "section accent",
+        "displayName": "Blush",
+        "canonical": "#f0b99a",
+        "tonalRamp": [
+          "oklch(15% 0.046 50.7)",
+          "oklch(26% 0.065 50.7)",
+          "oklch(38% 0.076 50.7)",
+          "oklch(49% 0.076 50.7)",
+          "oklch(61% 0.076 50.7)",
+          "oklch(72% 0.065 50.7)",
+          "oklch(84% 0.042 50.7)",
+          "oklch(95% 0.019 50.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The shop's Arabic name in the first view."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "The amount, or \"Ask the price\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A carpet's name on its tag."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rug text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "carpet-lying",
+        "value": "0 22px 44px -14px rgb(0 0 0 / .55)",
+        "purpose": "flat carpets in the pile."
+      },
+      {
+        "name": "small-roll",
+        "value": "0 12px 14px -5px rgb(0 0 0 / .55)",
+        "purpose": "rolls on the shelf."
+      },
+      {
+        "name": "round",
+        "value": "drop-shadow(0 26px 28px rgb(0 0 0 / .5))",
+        "purpose": "the large round carpet."
+      },
+      {
+        "name": "glass",
+        "value": "0 18px 30px rgb(0 0 0 / .5)",
+        "purpose": "the magnifying glass, with its guard stripe."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The settling curve for every CSS transition that names one."
+      },
+      {
+        "name": "unroll",
+        "value": "1100ms, 1 - (1 - t)^4",
+        "purpose": "An opened carpet unrolls once. In the pile, scroll drives the unroll for 55% of each step."
+      },
+      {
+        "name": "rack-turn",
+        "value": "rotateY(-171deg), tied to scroll",
+        "purpose": "A price leaf turns on its left edge."
+      },
+      {
+        "name": "roll-out",
+        "value": "620ms cubic-bezier(.5, 0, .8, .4)",
+        "purpose": "The round carpet leaves to the left."
+      },
+      {
+        "name": "roll-in",
+        "value": "1150ms cubic-bezier(.3, .1, .2, 1)",
+        "purpose": "The next round rolls in from the right."
+      },
+      {
+        "name": "sheen",
+        "value": "follows a mouse or dragging finger, otherwise scroll",
+        "purpose": "Silk turned to the light."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "bar-rug",
+        "value": "720px"
+      },
+      {
+        "name": "split",
+        "value": "900px"
+      },
+      {
+        "name": "pile-columns",
+        "value": "(min-width: 1240px) and (min-aspect-ratio: 3/2)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Rug",
+      "kind": "button",
+      "refersTo": "rug",
+      "description": "The main action in a scene.",
+      "html": "<a class=\"ds-rug\" href=\"#\">Ask about this one</a>",
+      "css": ".ds-rug { position: relative; display: inline-block; margin-inline: .75rem; padding: .74em 1.2em .6em; background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); font: 400 1.15rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 3px var(--ink, #f3dfb4), inset 0 0 0 4px var(--ground, #4d0d19); transition: translate .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug::before, .ds-rug::after { content: \"\"; position: absolute; top: 9%; bottom: 9%; width: .55rem; background: repeating-linear-gradient(to bottom, var(--ink, #f3dfb4) 0 1.5px, transparent 1.5px 4.5px); transition: width .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug::before { right: 100%; } .ds-rug::after { left: 100%; } .ds-rug:hover::before, .ds-rug:hover::after, .ds-rug:focus-visible::before, .ds-rug:focus-visible::after { width: 1rem; } .ds-rug:active { translate: 0 2px; } .ds-rug:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Rug, big",
+      "kind": "button",
+      "refersTo": "rug",
+      "description": "The closing action in the visit section and the opened carpet.",
+      "html": "<a class=\"ds-rug-big\" href=\"#\">Write to the shop on WhatsApp</a>",
+      "css": ".ds-rug-big { position: relative; display: inline-block; margin-inline: .75rem; padding: .74em 1.2em .6em; background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); font: 400 clamp(1.25rem, 1rem + 1vw, 1.7rem)/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 3px var(--ink, #f3dfb4), inset 0 0 0 4px var(--ground, #4d0d19); transition: translate .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug-big::before, .ds-rug-big::after { content: \"\"; position: absolute; top: 9%; bottom: 9%; width: .55rem; background: repeating-linear-gradient(to bottom, var(--ink, #f3dfb4) 0 1.5px, transparent 1.5px 4.5px); transition: width .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug-big::before { right: 100%; } .ds-rug-big::after { left: 100%; } .ds-rug-big:hover::before, .ds-rug-big:hover::after, .ds-rug-big:focus-visible::before, .ds-rug-big:focus-visible::after { width: 1rem; } .ds-rug-big:active { translate: 0 2px; } .ds-rug-big:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Plain text button",
+      "kind": "button",
+      "description": "The quieter second action beside a rug.",
+      "html": "<button type=\"button\" class=\"ds-plain\">See it closer</button>",
+      "css": ".ds-plain { all: unset; cursor: pointer; color: var(--ink, #f3dfb4); font: 400 1.25rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; } .ds-plain:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Arrow button",
+      "kind": "button",
+      "refersTo": "turn",
+      "description": "Previous and next, on the rack and in the opened carpet.",
+      "html": "<button type=\"button\" class=\"ds-turn\" aria-label=\"Next price\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-turn { all: unset; box-sizing: border-box; cursor: pointer; width: 2.9rem; height: 2.9rem; margin: 4px; border-radius: 50%; display: grid; place-items: center; color: var(--ink, #f3dfb4); border: 1px solid currentColor; box-shadow: 0 0 0 3px var(--ground, #4d0d19), 0 0 0 4px currentColor; transition: background-color .4s var(--out, cubic-bezier(.16, 1, .3, 1)), color .4s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-turn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-turn:hover { background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); } .ds-turn:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 7px; }"
+    },
+    {
+      "name": "Close button",
+      "kind": "button",
+      "refersTo": "view-close",
+      "description": "Closes the opened carpet; fixed at the top right on the site.",
+      "html": "<button type=\"button\" class=\"ds-close\">Roll it back</button>",
+      "css": ".ds-close { all: unset; cursor: pointer; margin: 4px; padding: .5rem .9rem .38rem; background: var(--ground, #4d0d19); color: var(--ink, #f3dfb4); font: 400 1.05rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); border: 1px solid var(--ink, #f3dfb4); box-shadow: 0 0 0 3px var(--ground, #4d0d19), 0 0 0 4px var(--ink, #f3dfb4); } .ds-close:hover { background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); } .ds-close:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 7px; }"
+    },
+    {
+      "name": "Colour pick",
+      "kind": "chip",
+      "refersTo": "dot",
+      "description": "Chooses which round carpet rolls in; pressed fills with ink.",
+      "html": "<button type=\"button\" class=\"ds-dot\" aria-pressed=\"true\" style=\"--dot:#0a1030\">navy <span lang=\"ar\" dir=\"rtl\">كحلي</span></button> <button type=\"button\" class=\"ds-dot\" aria-pressed=\"false\" style=\"--dot:#5b0f18\">burgundy <span lang=\"ar\" dir=\"rtl\">بوردو</span></button>",
+      "css": ".ds-dot { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .9rem .3rem .5rem; border: 1px solid var(--ink, #f3dfb4); color: var(--ink, #f3dfb4); font: 400 1.1rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); } .ds-dot::before { content: \"\"; box-sizing: border-box; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--dot); border: 1px solid var(--ink, #f3dfb4); } .ds-dot[aria-pressed=\"true\"] { background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); } .ds-dot:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Carpet tag",
+      "kind": "card",
+      "refersTo": "tag",
+      "description": "The label beside the top carpet: name, price line, one rug, one plain action.",
+      "html": "<div class=\"ds-tag\"><p class=\"ds-tag-name\">The Hunt, in navy <span lang=\"ar\" dir=\"rtl\">رحلة صيد</span></p><p class=\"ds-price\"><b>Ask the price</b><span>not posted; one like it is in the shop’s “Only 120$” video, 11 Dec 2026</span></p><p class=\"ds-tag-do\"><a class=\"ds-rug\" href=\"#\">Ask about this one</a><button type=\"button\" class=\"ds-plain\">See it closer</button></p></div>",
+      "css": ".ds-tag { position: relative; box-sizing: border-box; width: min(90vw, 25rem); margin: 4px 1rem; padding: .85rem 1.1rem 1rem; background: var(--ground, #4d0d19); color: var(--ink, #f3dfb4); border: 1px solid var(--ink, #f3dfb4); outline: 1px solid var(--ink, #f3dfb4); outline-offset: 3px; } .ds-tag::before, .ds-tag::after { content: \"\"; position: absolute; top: 5%; bottom: 5%; width: .6rem; background: repeating-linear-gradient(to bottom, var(--ink, #f3dfb4) 0 1.5px, transparent 1.5px 4.5px); } .ds-tag::before { right: calc(100% + 5px); } .ds-tag::after { left: calc(100% + 5px); } .ds-tag-name { margin: 0; font: 400 1.5rem/1.05 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; } .ds-tag-name span { font-size: 1.15rem; white-space: nowrap; } .ds-tag-do { margin: .8rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; } .ds-price { display: grid; gap: .1rem; margin: 0; color: var(--ink, #f3dfb4); font: 400 1.25rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); } .ds-price b { font: 400 clamp(2.4rem, 1.9rem + 2vw, 3.4rem)/.95 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); color: var(--accent, #e9b54a); font-variant-numeric: tabular-nums; } .ds-price span { font-size: .92em; } .ds-tag .ds-price { margin-top: .45rem; } .ds-tag .ds-price b { font-size: 2.3rem; } .ds-rug { position: relative; display: inline-block; margin-inline: .75rem; padding: .74em 1.2em .6em; background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); font: 400 1.15rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 3px var(--ink, #f3dfb4), inset 0 0 0 4px var(--ground, #4d0d19); transition: translate .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug::before, .ds-rug::after { content: \"\"; position: absolute; top: 9%; bottom: 9%; width: .55rem; background: repeating-linear-gradient(to bottom, var(--ink, #f3dfb4) 0 1.5px, transparent 1.5px 4.5px); transition: width .5s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-rug::before { right: 100%; } .ds-rug::after { left: 100%; } .ds-rug:hover::before, .ds-rug:hover::after, .ds-rug:focus-visible::before, .ds-rug:focus-visible::after { width: 1rem; } .ds-rug:active { translate: 0 2px; } .ds-rug:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; } .ds-plain { all: unset; cursor: pointer; color: var(--ink, #f3dfb4); font: 400 1.25rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; } .ds-plain:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    },
+    {
+      "name": "Price",
+      "kind": "custom",
+      "description": "The state every photographed carpet shows today; a priced one shows the amount, date and source.",
+      "html": "<p class=\"ds-price\"><b>Ask the price</b><span>not posted; one like it is in the shop’s “Only 120$” video, 11 Dec 2026</span></p>",
+      "css": ".ds-price { display: grid; gap: .1rem; margin: 0; color: var(--ink, #f3dfb4); font: 400 1.25rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); } .ds-price b { font: 400 clamp(2.4rem, 1.9rem + 2vw, 3.4rem)/.95 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); color: var(--accent, #e9b54a); font-variant-numeric: tabular-nums; } .ds-price span { font-size: .92em; }"
+    },
+    {
+      "name": "Facts",
+      "kind": "custom",
+      "description": "Terms and values between hairlines.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Round silk, 1 metre across</dt><dd><b>$70</b> posted 14 Dec 2026</dd></div></dl>",
+      "css": ".ds-facts { margin: 0; color: var(--ink, #f3dfb4); font: 400 1.25rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); } .ds-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: .55rem 0; border-block: 1px solid color-mix(in srgb, currentColor 34%, transparent); } .ds-facts dd { margin: 0; text-align: right; } .ds-facts b { font: 400 1.5rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); color: var(--accent, #e9b54a); margin-right: .3rem; }"
+    },
+    {
+      "name": "Navigation bar",
+      "kind": "nav",
+      "description": "The bar once it has taken the ground under it.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-mark\" href=\"#\" lang=\"ar\" dir=\"rtl\">حرير كاشان</a><nav><a href=\"#\">Prices</a><a href=\"#\">Rounds</a><a href=\"#\">All carpets</a><a href=\"#\">Visit</a></nav></header>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 1.1rem; padding: .5rem var(--pad, clamp(1.25rem, 6vw, 5rem)); background: var(--ground, #4d0d19); color: var(--ink, #f3dfb4); } .ds-bar a { color: inherit; text-decoration: none; white-space: nowrap; } .ds-mark { font: 400 1.55rem/1 var(--display, \"Lalezar\", \"Arial Black\", sans-serif); padding-top: .2rem; } .ds-bar nav { display: flex; gap: 1.1rem; margin-left: auto; font: 400 1.12rem/1.3 var(--text, \"Markazi Text\", Georgia, serif); overflow-x: auto; scrollbar-width: none; } .ds-bar nav a { padding: .5rem 0; } .ds-bar nav a:hover { text-decoration: underline; } .ds-bar a:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shop Floor, Seen From Above",
+    "overview": "One carpet lies on top at a time, and the page takes its dye. The visitor looks down at the shop's pile: a carpet unrolls over the last one, and the ground, the lettering and the price all change colour with it. The carpets are large and flat to the eye; everything else is thin line and lettering.\n\nThe interface is made from parts of a carpet. Frames are guard stripes, the thin doubled lines of a carpet's border. Primary actions, and the tag beside each carpet, are small rugs with a fringe at both ends. Lalezar shouts names and prices like a shop poster, in Arabic and Latin alike, and Markazi Text does the quiet talking.\n\nMovement copies the shop's hands: unroll, turn the rack, roll in a round one, turn the pile to the light. The build is not dark-only or cream-only. Its ground is whatever the carpet, or the section, calls for.",
+    "keyCharacteristics": [
+      "Colour arrives as a set of three (ground, ink, accent), chosen per carpet.",
+      "Flat dyed grounds; depth belongs to carpets and other physical objects.",
+      "Doubled thin lines and thread fringes in place of ordinary borders and buttons.",
+      "Poster-weight Lalezar against small, warm Markazi Text.",
+      "Four motions, each one something the shop does with a carpet."
+    ],
+    "rules": [
+      {
+        "name": "The One Dye Rule",
+        "body": "Ground, ink and accent travel together. A new carpet brings all three to `data.js`; never mix the ground of one with the accent of another.",
+        "section": "colors"
+      },
+      {
+        "name": "The Jumping Ink Rule",
+        "body": "Only the ground blends. Ink and accent switch as a pair, because blended ink would pass through the ground's own tone and vanish. A carpet's name and price appear only after the blend has finished.",
+        "section": "colors"
+      },
+      {
+        "name": "The Large Accent Rule",
+        "body": "Accent on ground is for large lettering. Several carpet accents fall below 4.5:1, so small text uses ink unless that set's accent reaches 4.5:1. A new accent needs at least 3:1 on its ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Lalezar carries names, prices and the shop's captions; Markazi Text explains. No third face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arabic Is Lalezar Rule",
+        "body": "Every element marked `lang=\"ar\"` is set in Lalezar, including short lines and the address. Mark it `dir=\"rtl\"` as well; a caption that mixes scripts takes `dir=\"auto\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shop's Hands Rule",
+        "body": "A carpet moves only as the shop moves it: unrolled, turned, rolled in, or tilted to the light.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Still Form Rule",
+        "body": "Every new scene ships with a `.calm` form that shows the same carpets and prices.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Guard Stripe Rule",
+        "body": "A frame is two thin lines with ground showing between them, never one thick line.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Posted Price Rule",
+        "body": "A photographed carpet shows a price only when the shop priced that carpet. Otherwise it says \"Ask the price\", at most adding that one like it is in the shop's video.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do give every new carpet its own ground, ink and accent in `data.js`, lifted from the carpet.",
+      "Do write colours as `var(--ground)`, `var(--ink)` and `var(--accent)`, so a part follows the dye.",
+      "Do make the main action a rug, with ink fill, inner stripe and fringe at both ends.",
+      "Do frame with the guard stripe: 1px line, 3px gap, 1px line.",
+      "Do show a price with its date and source, or the words \"Ask the price\".",
+      "Do use `currentColor` for hairlines, so they follow the section they sit in.",
+      "Do give every moving scene a still form under `.calm`."
+    ],
+    "donts": [
+      "Don't put soft shadows under rugs, tags or chips; shadows belong to carpets, rolls, the rack's floor and the glass.",
+      "Don't use a gradient as decoration. Gradients here draw thread, woven linen, the round of a roll, a shadow on the floor and light on silk.",
+      "Don't put the price of a similar carpet on a photographed one.",
+      "Don't blend ink or accent between two carpets.",
+      "Don't round the corners of rectangles.",
+      "Don't set small text in accent unless it reaches 4.5:1 on that ground; use ink.",
+      "Don't add a third typeface or a faked bold.",
+      "Don't let an icon or a drawn pattern stand in for a photographed carpet."
+    ]
+  }
+}

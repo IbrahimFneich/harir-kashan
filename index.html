@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Harir Kashan — حرير كاشان</title>
+<meta name="description" content="Persian carpets in silk and wool, Bir Hassan, Beirut. See them unrolled, with the prices the shop posted.">
+<meta name="theme-color" content="#4d0d19">
+<link rel="preload" href="assets/fonts/lalezar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/c/navy-hunt.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#prices">Skip to the prices</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Harir Kashan, back to the top"><span lang="ar" dir="rtl">حرير كاشان</span></a>
+  <nav aria-label="Sections">
+    <a href="#prices">Prices</a>
+    <a href="#rounds">Rounds</a>
+    <a href="#shelf">All carpets</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button type="button" class="list-open" hidden></button>
+  <button type="button" class="lang"></button>
+  <a class="rug rug--small" data-wa="hello" href="https://wa.me/96181876007">WhatsApp</a>
+</header>
+
+<main id="top">
+
+  <!-- 1. The pile: each scroll step unrolls the next carpet over the last one. -->
+  <section class="pile" id="pile" aria-label="Carpets, one at a time">
+    <div class="pile__stage">
+      <div class="hero">
+        <h1><span class="hero__ar" lang="ar" dir="rtl"><span>حرير</span> <span>كاشان</span></span><span class="hero__en">Harir Kashan</span></h1>
+        <div class="hero__foot">
+          <div>
+            <p class="hero__line" lang="ar" dir="rtl">لكل سجادة حكاية</p>
+            <p class="hero__say">Persian carpets in silk and wool, from a shop in Bir Hassan, Beirut. Scroll, and one unrolls over the name.</p>
+          </div>
+          <a class="rug" data-wa="hello" href="https://wa.me/96181876007">WhatsApp <bdi dir="ltr">+961 81 876 007</bdi></a>
+        </div>
+      </div>
+      <div class="floor" aria-hidden="true">
+        <div class="floor__tilt">
+          <div class="stack"></div>
+          <div class="roller"></div>
+        </div>
+      </div>
+      <div class="title" aria-hidden="true"></div>
+      <div class="tag" aria-live="polite"></div>
+      <p class="pile__count" aria-hidden="true" dir="ltr"></p>
+      <p class="pile__hint" aria-hidden="true">scroll to unroll</p>
+    </div>
+    <ol class="pile__list"></ol>
+  </section>
+
+  <!-- 2. The rack: the prices the shop posted, on hinged leaves like its hanging rack. -->
+  <section class="rack" id="prices" style="--ground:#efe3c8;--ink:#2a1610;--accent:#8c1c26">
+    <div class="rack__stage">
+      <div class="rack__head">
+        <h2>What the shop said it costs</h2>
+        <p>These twelve prices are the shop’s own, taken from its TikTok posts, each with its date. Where a picture carries a price sticker, the shop put it there.</p>
+        <p class="rack__where" aria-hidden="true"></p>
+      </div>
+      <ol class="leaves"></ol>
+      <div class="rack__turn">
+        <button type="button" class="turn" data-turn="-1" aria-label="Previous price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="turn" data-turn="1" aria-label="Next price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sizes: the sizes the shop named in its posts, drawn to scale. -->
+  <section class="sizes" id="sizes" style="--ground:#e6dfd2;--ink:#2a1e16;--accent:#8c1c26">
+    <div class="sizes__text">
+      <h2></h2>
+      <p></p>
+      <div class="sizes__pick" role="group"></div>
+      <div class="sizes__price" aria-live="polite"></div>
+      <a class="rug" href="https://wa.me/96181876007"></a>
+    </div>
+    <div class="sizes__room" aria-hidden="true">
+      <div class="sofa"><span></span></div>
+      <div class="sizes__carpet"><i class="sizes__w"></i><i class="sizes__h"></i></div>
+      <p class="sizes__tile"></p>
+    </div>
+  </section>
+
+  <!-- 4. Rounds: "which one?" -->
+  <section class="rounds" id="rounds" style="--ground:#0a1030;--ink:#f3e4bf;--accent:#e0aa3e">
+    <div class="rounds__text">
+      <h2>The Hunt, made round. Which one?</h2>
+      <p>The shop posted these three together and asked exactly that. Pick a colour and it rolls in.</p>
+      <div class="rounds__pick" role="group" aria-label="Colour"></div>
+      <dl class="facts"></dl>
+      <a class="rug" data-wa="round" href="https://wa.me/96181876007">Ask about the round one</a>
+    </div>
+    <div class="rounds__floor">
+      <div class="disc"><img src="img/c/round-navy.webp" alt="The round hunting carpet in navy, seen from above" width="900" height="900"></div>
+    </div>
+  </section>
+
+  <!-- 4. Silk light -->
+  <section class="light" id="light" style="--ground:#2a0a10;--ink:#f6e3cf;--accent:#f0b99a">
+    <div class="light__cloth">
+      <img src="img/room/close-burgundy.webp" alt="A close view of a burgundy carpet: every flower is a few knots wide" loading="lazy" width="1500" height="1875">
+      <div class="light__sheen" aria-hidden="true"></div>
+    </div>
+    <div class="light__text">
+      <p class="light__ar" lang="ar" dir="rtl">ما أجمل هذا اللمعان</p>
+      <h2>Turn it to the light</h2>
+      <p>Pile lies in one direction, so a carpet is pale from one end of the room and deep from the other. Drag across this one, or just scroll past it, and watch it change.</p>
+    </div>
+  </section>
+
+  <!-- 5. The shelf: every carpet, rolled; touch one and it lets out. -->
+  <section class="shelf" id="shelf" style="--ground:#3c271e;--ink:#f0dab2;--accent:#dfae70">
+    <div class="shelf__head">
+      <h2>Everything on the shelf</h2>
+      <p>Nineteen carpets from the shop’s photos and reels. Open one to see it flat, read what is known about it, and message the shop about that carpet.</p>
+    </div>
+    <ul class="shelf__rows"></ul>
+  </section>
+
+  <!-- 6. More: a big catalogue of stills cut from the shop's own videos, with colour and price filters. -->
+  <section class="more" id="more" style="--ground:#16382b;--ink:#f3ead2;--accent:#f2c46b">
+    <div class="more__head"><h2></h2><p></p></div>
+    <div class="more__tools">
+      <div class="more__colours" role="group"></div>
+      <label class="more__priced"><input type="checkbox"><span></span></label>
+      <p class="more__count" aria-live="polite"></p>
+    </div>
+    <ul class="more__grid"></ul>
+    <button type="button" class="rug more__next"></button>
+  </section>
+
+  <!-- 7. At home -->
+  <section class="home" id="home" style="--ground:#d8d2c5;--ink:#243248;--accent:#2f6a8c">
+    <div class="home__head">
+      <h2>Down on a floor, up on a wall</h2>
+      <p>Room pictures from the shop’s Instagram, and three clips of its camera moving over a carpet.</p>
+    </div>
+    <div class="home__strip" tabindex="0" aria-label="Room pictures and clips"></div>
+  </section>
+
+  <!-- 8. Visit -->
+  <section class="visit" id="visit" style="--ground:#4d0d19;--ink:#f3dfb4;--accent:#e9b54a">
+    <h2>One message, and it is yours</h2>
+    <a class="visit__phone" href="tel:+96181876007" dir="ltr">+961 81 876 007</a>
+    <a class="rug rug--big" data-wa="hello" href="https://wa.me/96181876007">Write to the shop on WhatsApp</a>
+    <dl class="facts facts--wide">
+      <div><dt>Shop</dt><dd>Bir Hassan, behind the Ministry of Agriculture, Al-Abdallah building, Beirut<br><span lang="ar" dir="rtl">بير حسن، خلف وزارة الزراعة، بناية العبدالله</span></dd></div>
+      <div><dt>Delivery</dt><dd>Worldwide</dd></div>
+      <div><dt>Selling</dt><dd>Wholesale and retail <span lang="ar" dir="rtl">بيع بالجملة والتجزئة</span></dd></div>
+      <div><dt>Follow</dt><dd><a href="https://www.instagram.com/harirkashan.lb/">Instagram</a> · <a href="https://www.tiktok.com/@harirkashan.lb">TikTok</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="fringe" aria-hidden="true"></div>
+  <p>A first version of the site, made for Harir Kashan. Every photo, clip and price comes from the shop’s own Instagram and TikTok posts; where the shop gave no price, the page asks.</p>
+</footer>
+
+<!-- A carpet, opened. -->
+<dialog class="view" id="view" aria-labelledby="view-name">
+  <button type="button" class="view__close" autofocus>Roll it back</button>
+  <div class="view__floor">
+    <div class="view__carpet"><div class="roller roller--view"></div><div class="lens" aria-hidden="true"></div></div>
+  </div>
+  <div class="view__text">
+    <h2 id="view-name"></h2>
+    <p class="view__ar" lang="ar" dir="rtl"></p>
+    <p class="view__note"></p>
+    <figure class="view__clip" hidden><video muted loop playsinline preload="none" aria-label="The shop’s reel of this carpet"></video><figcaption>The same carpet in the shop’s reel</figcaption></figure>
+    <div class="view__price"></div>
+    <a class="rug rug--big view__ask" href="https://wa.me/96181876007">Ask the shop</a>
+    <button type="button" class="plain pick"></button>
+    <p class="view__src"></p>
+    <div class="view__nav">
+      <button type="button" class="turn" data-step="-1" aria-label="Previous carpet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="turn" data-step="1" aria-label="Next carpet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- The pick list: carpets chosen anywhere on the page, sent to the shop in one message. -->
+<dialog class="list" id="list" aria-labelledby="list-name">
+  <button type="button" class="list__close plain"></button>
+  <h2 id="list-name"></h2>
+  <p class="list__say"></p>
+  <ul class="list__rows"></ul>
+  <a class="rug rug--big list__send" href="https://wa.me/96181876007"></a>
+  <button type="button" class="plain list__clear"></button>
+</dialog>
+
+<noscript><p class="noscript">This page needs JavaScript to unroll the carpets. You can still reach the shop: <a href="https://wa.me/96181876007">WhatsApp +961 81 876 007</a>.</p></noscript>
+
+<script src="data.js"></script>
+<script src="floor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
