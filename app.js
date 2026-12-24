@@ -14,9 +14,10 @@ document.documentElement.classList.toggle('calm', calm);
    English or Arabic: ?lang= in the address wins, then the last choice made here, then the phone's own language.
    The page is built once in that language; the switch saves the other one and loads the page again. */
 const keep = { get: () => { try { return localStorage.getItem('hk-lang'); } catch { return null; } }, set: v => { try { localStorage.setItem('hk-lang', v); } catch {} } };
+const isLang = l => Object.keys(WORDS).includes(l);          // 'en' or 'ar' only: ?lang=constructor must not reach what every object inherits
 const asked = new URLSearchParams(location.search).get('lang');
-const lang = WORDS[asked] ? asked : WORDS[keep.get()] ? keep.get() : (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
-if (WORDS[asked]) { keep.set(asked); history.replaceState(null, '', location.pathname + location.hash); }
+const lang = isLang(asked) ? asked : isLang(keep.get()) ? keep.get() : (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+if (isLang(asked)) { keep.set(asked); history.replaceState(null, '', location.pathname + location.hash); }
 const W = WORDS[lang], AR = WORDS.ar, rtl = W.dir === 'rtl', way = rtl ? -1 : 1;   // way: +1 reads left to right, -1 right to left
 document.documentElement.lang = lang;
 document.documentElement.dir = W.dir;
@@ -474,7 +475,7 @@ viewCarpet.addEventListener('pointerleave', () => { lens.style.opacity = 0; });
 /* ---------- the pick list: carpets chosen anywhere, sent to the shop in one message ---------- */
 const listEl = $('#list'), listBtn = $('.list-open'), pickBtn = $('.pick');
 const known = id => id.startsWith('f:') ? !!still(id.slice(2)) : ALL.some(c => c.id === id);
-let picks = (() => { try { return JSON.parse(localStorage.getItem('hk-picks')) || []; } catch { return []; } })().filter(known);
+let picks = (() => { try { const kept = JSON.parse(localStorage.getItem('hk-picks')); return Array.isArray(kept) ? kept : []; } catch { return []; } })().filter(known);
 const picture = id => id.startsWith('f:') ? `img/f/${id.slice(2)}.webp` : `img/c/${id}.webp`;
 const titleOf = id => id.startsWith('f:') ? W.stillName(day(still(id.slice(2)).d)) : nameOf(ALL.find(c => c.id === id));
 $('#list-name').textContent = W.listTitle;
