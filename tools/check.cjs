@@ -229,6 +229,19 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('the phone number still reads left to right', await page.evaluate(() => getComputedStyle(document.querySelector('.visit__phone')).direction === 'ltr'));
   });
 
+  // what comes from outside the page: the address, and what an earlier visit saved
+  await visit(browser, { name: 'A link with a made-up language', query: '?lang=constructor', viewport: { width: 1440, height: 900 } }, async page => {
+    const works = () => page.evaluate(() => ['en', 'ar'].includes(document.documentElement.lang) && document.querySelectorAll('.roll').length === 19);
+    ok('a made-up language in the link is ignored: the page opens in a real one', await works());
+    ok('and it is not remembered', await page.evaluate(() => localStorage.getItem('hk-lang') === null));
+    await page.evaluate(() => { localStorage.setItem('hk-lang', '__proto__'); localStorage.setItem('hk-picks', '{"not":"a list"}'); });
+    await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200);
+    ok('a damaged saved language or pick list does not break the page', await works() && (await page.textContent('.list-open')) === 'My list (0)');
+    await page.evaluate(() => localStorage.setItem('hk-picks', '["turquoise-star","nonsense"]'));
+    await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200);
+    ok('a saved pick list keeps the carpets it knows', (await page.textContent('.list-open')) === 'My list (1)');
+  });
+
   await browser.close();
   console.log(`\n${passed} checks passed`);
 })().catch(e => { console.error('\n' + e.message); process.exit(1); });

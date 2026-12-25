@@ -66,7 +66,7 @@ Not on the page because it was not found in those posts: opening hours, a map pi
   To add one: pick a frame where a quarter of the carpet lies flat and clear, read its corners off a grid, add a `sym` or `quarter` line, and look at the result before keeping it.
 - `tools/media.py <folder>`: rebuilds the stills and loops; it needs the videos downloaded again (their links are in `data.js`).
 - `tools/floor.py`, `tools/floor_drop.txt`, `floor.js`, `img/f`: the big catalogue (see above).
-- `tools/check.cjs`: walks the site in a hidden browser in both languages, 88 checks (one of them fails on any emoji or dialect word). Run it with Node 20 while the server above is running.
+- `tools/check.cjs`: walks the site in a hidden browser in both languages, 94 checks (one of them fails on any emoji or dialect word). Run it with Node 20 while the server above is running.
 - `tools/shots.cjs`: screenshots at chosen scroll points (`QUERY='?lang=ar'` in front of the command for Arabic). `tools/filmstrip.cjs` + `tools/strip.py`: the whole page, one screen at a time, on one sheet.
 - `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the brief and the design record.
 
