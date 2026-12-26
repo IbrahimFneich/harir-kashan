@@ -1,5 +1,6 @@
 /* Harir Kashan. The page is the shop floor seen from above; it takes the dye of the carpet on top.
-   Frames are guard stripes (thin doubled lines), buttons are small rugs with a fringe at both ends. */
+   Frames are guard stripes (thin doubled lines), buttons are small rugs with a fringe at both ends.
+   The house around the floor is Persian: pointed arches at its thresholds and a courtyard with a pool. */
 
 @font-face { font-family: "Lalezar"; font-weight: 400; font-display: swap; src: url("assets/fonts/lalezar-400-arabic.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
@@ -322,6 +323,103 @@ h2 + p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
 .list__rows .list__none { grid-template-columns: 1fr; }
 .pick { margin-top: -.2rem; }
 
+/* ---- the Persian arch ----
+   One shape in three places: the doorway the page opens through, the frame around the name, and the arcades
+   that lead into a section. Each of them rises from its feet to its point. */
+:root { --arc: clamp(7rem, 14vw, 10.5rem);
+  /* an arch-shaped opening with a hairline around it, used as a mask */
+  --arch-hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M8 150V78C8 54 25.5 42.6 50 22C74.5 42.6 92 54 92 78V150ZM9.5 150V78C9.5 55 26.5 44 50 24C73.5 44 90.5 55 90.5 78V150ZM14 150V78C14 58 30 48 50 30C70 48 86 58 86 78V150ZM0 6H100V7.6H0ZM0 10.4H100V12H0ZM0 30L4.4 37L0 44ZM100 30L95.6 37L100 44Z'/%3E%3C/svg%3E"); }
+/* The doorway and the frame are one four-centred arch (round haunches, then two long flat arcs to a point),
+   a little wider than the first carpet and starting just above its roll. --cw repeats the carpet's width from .cloth. */
+:root { --cw: min(80vw, calc((100svh - 19rem) / 1.5)); --arch-w: calc(var(--cw) + 12vw);
+  --arch-top: calc(3.4rem + (100svh - 15.4rem - 1.5 * var(--cw)) / 2 - 2.2rem);
+  --arch-door: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 2000'%3E%3Cpath d='M0 2000V110A55 55 0 0 1 12.9 74.6A351 351 0 0 1 100 0A351 351 0 0 1 187.1 74.6A55 55 0 0 1 200 110V2000Z'/%3E%3C/svg%3E"); }
+@media (min-width: 1240px) and (min-aspect-ratio: 3/2) {
+  :root { --cw: min(52vw, calc(78svh / 1.5)); --arch-w: calc(var(--cw) + 7rem); --arch-top: calc(3.4rem + (100svh - 3.4rem - 1.5 * var(--cw)) / 2 - 2.2rem); }
+}
+/* the wall is one sheet with the arch cut out of it; it grows from the threshold until the opening is wider than the screen */
+.door { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; animation: door-gone .01s 2.5s forwards; }
+.door i { position: absolute; inset: 0; background: #33070f; transform-origin: 50% 100%;
+  -webkit-mask: var(--arch-door) 50% var(--arch-top) / var(--arch-w) calc(var(--arch-w) * 10) no-repeat, linear-gradient(#000, #000);
+  mask: var(--arch-door) 50% var(--arch-top) / var(--arch-w) calc(var(--arch-w) * 10) no-repeat, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor; mask-composite: exclude; animation: door-open 1.6s cubic-bezier(.6, 0, .15, 1) .8s forwards; }
+@keyframes door-open { 75% { opacity: 1; } to { transform: scale(4.5); opacity: 0; } }   /* the fade is for very wide or very low windows, where a strip of wall is left at the sides */
+@keyframes door-gone { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .door { display: none; } }
+/* two thin lines, like the guard stripes: a wide stroke in the ink with a narrower one in the ground laid over it */
+.hero__arch { position: absolute; left: 50%; top: var(--arch-top); bottom: 0; width: var(--arch-w); translate: -50% 0; display: flex; flex-direction: column; pointer-events: none; opacity: .7;
+  clip-path: inset(100% -8px 0); animation: arch-rise 1.5s var(--out) .2s forwards; }
+.hero__arch svg { flex: none; display: block; width: 100%; aspect-ratio: 200 / 110; overflow: visible; }
+.hero__arch path { fill: none; vector-effect: non-scaling-stroke; stroke: var(--ink); stroke-width: 7px; }
+.hero__arch path + path { stroke: var(--ground); stroke-width: 5px; }
+.hero__arch i { flex: 1; margin-inline: -3.5px; -webkit-mask: linear-gradient(#000 10%, transparent 62%); mask: linear-gradient(#000 10%, transparent 62%);
+  background: linear-gradient(90deg, var(--ink) 1px, transparent 1px 6px, var(--ink) 6px) 0 0 / 7px 100% no-repeat, linear-gradient(90deg, var(--ink) 1px, transparent 1px 6px, var(--ink) 6px) 100% 0 / 7px 100% no-repeat; }
+@keyframes arch-rise { to { clip-path: inset(-8px); } }
+/* an arcade is the wall of the room being left; the room ahead shows through its arches */
+.arcade { position: absolute; inset: 0 0 auto; height: var(--arc); display: flex; background: var(--wall); }
+.arcade i { flex: 1; margin-bottom: -1px; background: var(--ground); -webkit-mask: var(--arch-hole) center / 100% 100% no-repeat; mask: var(--arch-hole) center / 100% 100% no-repeat;
+  transform-origin: 50% 100%; scale: 1 0; transition: scale 1.3s var(--out) calc(var(--i) * 70ms); }
+.arcade.is-up i { scale: 1; }
+.court, .shelf, .visit { position: relative; padding-top: calc(var(--arc) + 4.2rem); }
+
+/* ---- the courtyard: a Persian garden drawn from above, the way a garden carpet draws it ----
+   Lengths inside the garden are in cqw (hundredths of its width), so it is the same drawing at every size. */
+.court { background: var(--ground); color: var(--ink); display: grid; gap: 2.5rem; padding-inline: var(--pad); padding-bottom: 5.5rem; }
+.court__garden { --water: #23a39f; --stone: #f7efdc; --line: rgb(110 80 40 / .17);
+  position: relative; justify-self: center; width: min(100%, 70svh, 38rem); aspect-ratio: 1; margin: 4px; container-type: inline-size; overflow: clip;
+  border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px;
+  /* cypresses along the long channel, then the brick paving */
+  background: radial-gradient(4% 4% at 38% 18%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(4% 4% at 62% 18%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(4% 4% at 38% 82%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(4% 4% at 62% 82%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(3% 3% at 40.5% 6.5%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(3% 3% at 59.5% 6.5%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(3% 3% at 40.5% 93.5%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    radial-gradient(3% 3% at 59.5% 93.5%, #3d7d55 0, #2c6644 50%, #1d4a32 90%, transparent 100%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 5%, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 10% 100%, #e5d6b4; }
+/* four channels run from the pool to the walls; the glints on them drift outward */
+.rill { position: absolute; left: 50%; top: 50%; width: 50%; height: 7%; box-sizing: border-box; translate: 0 -50%; transform-origin: 0 50%; rotate: calc(var(--q) * 90deg);
+  border-block: .8cqw solid var(--stone); background: radial-gradient(closest-side, rgb(255 255 255 / .8), transparent) 0 50% / 9cqw 30% repeat-x, var(--water);
+  animation: rill-flow 1.5s linear infinite; }
+.rill::before, .rill::after { content: ""; position: absolute; top: 50%; left: 58%; width: 1.5cqw; height: 1.5cqw; margin: -.75cqw; border-radius: 50%; background: #fff; animation: bubble 1.6s ease-out infinite; }
+.rill::after { left: 82%; animation-delay: -.8s; }
+@keyframes rill-flow { to { background-position-x: 9cqw; } }
+@keyframes bubble { from { box-shadow: 0 0 0 0 rgb(255 255 255 / .8); } to { box-shadow: 0 0 0 2.2cqw rgb(255 255 255 / 0); } }
+/* the pool is an eight-point star: two squares laid across each other */
+.pool { --star: polygon(100% 50%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50% 100%, 35.36% 85.36%, 14.64% 85.36%, 14.64% 64.64%, 0 50%, 14.64% 35.36%, 14.64% 14.64%, 35.36% 14.64%, 50% 0, 64.64% 14.64%, 85.36% 14.64%, 85.36% 35.36%);
+  --beat: 2.1s; --reach: 11.5cqw; position: absolute; left: 50%; top: 50%; width: 44%; aspect-ratio: 1; translate: -50% -50%; cursor: pointer; touch-action: pan-y; }
+.pool::before { content: ""; position: absolute; inset: 0; background: var(--stone); clip-path: var(--star); }
+.pool__water { position: absolute; inset: 4.5%; clip-path: var(--star);
+  background: repeating-conic-gradient(rgb(255 255 255 / .07) 0 22.5deg, transparent 22.5deg 45deg), radial-gradient(circle, #9fede0 0, #48c5ba 26%, #1f9a96 60%, #14777a 100%); }
+.pool__water::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3.6cqw; height: 3.6cqw; margin: -1.8cqw; border-radius: 50%; background: var(--stone);
+  box-shadow: 0 0 0 .6cqw rgb(255 255 255 / .45), inset 0 0 0 .7cqw #d5c59b; }
+/* the fountain from above: rings leave the middle, and eight jets throw drops that swell as they rise toward the eye and land in a ring */
+.ripple { position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: .35cqw solid rgb(255 255 255 / .7); opacity: 0;
+  animation: ripple calc(var(--beat) * 2) linear infinite; animation-delay: calc(var(--j) * var(--beat) * -2 / 3); }
+.jet { position: absolute; left: 50%; top: 50%; rotate: calc(var(--k) * 45deg + 22.5deg); }
+.jet i { position: absolute; left: 0; top: 0; width: 1.6cqw; height: 1.6cqw; margin: -.8cqw; border-radius: 50%; background: #fff; opacity: 0;
+  animation: spray var(--beat) cubic-bezier(.25, .6, .45, 1) infinite; animation-delay: calc(var(--j) * var(--beat) / -3 - var(--k) * 80ms); }
+.jet b { position: absolute; left: var(--reach); top: 0; width: 4.4cqw; height: 4.4cqw; margin: -2.2cqw; border-radius: 50%; border: .3cqw solid rgb(255 255 255 / .85); opacity: 0;
+  animation: ring calc(var(--beat) / 3) ease-out infinite; animation-delay: calc(var(--k) * -80ms); }
+.plop { position: absolute; width: 9cqw; height: 9cqw; margin: -4.5cqw; border-radius: 50%; border: .35cqw solid #fff; pointer-events: none; animation: ring .9s ease-out forwards; }
+.plop::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: .3cqw solid rgb(255 255 255 / .8); animation: ring .9s ease-out .12s both; }
+@keyframes ripple { 0% { scale: .08; opacity: 0; } 12% { opacity: .75; } 100% { scale: 1; opacity: 0; } }
+@keyframes spray { 0% { translate: 2cqw 0; scale: .45; opacity: 0; } 14% { opacity: 1; } 52% { scale: 1.55; } 86% { opacity: .95; } 100% { translate: var(--reach) 0; scale: .5; opacity: 0; } }
+@keyframes ring { 0% { scale: .15; opacity: .9; } 100% { scale: 1; opacity: 0; } }
+/* the water rests while nobody is looking */
+.court__garden:not(.is-live) *, .court__garden:not(.is-live) *::before, .court__garden:not(.is-live) *::after { animation-play-state: paused; }
+/* four carpets lie beside the pool; they are thrown down when the garden comes into view */
+.rest { all: unset; cursor: pointer; position: absolute; left: var(--x); top: var(--y); width: 23%; aspect-ratio: 1 / 1.5; rotate: var(--rz); opacity: 0;
+  background: var(--face) center / 100% 100%; box-shadow: 0 1.8cqw 2.6cqw -1.3cqw rgb(40 25 5 / .75); transition: rotate .6s var(--out), scale .6s var(--out); }
+.rest::before, .rest::after { content: ""; position: absolute; left: .4%; right: .4%; height: 1.5cqw; background: repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px 3px); }
+.rest::before { bottom: 100%; } .rest::after { top: 100%; }
+.is-seen .rest { opacity: 1; animation: land .9s var(--out) calc(var(--i) * 130ms) backwards; }
+.rest:hover, .rest:focus-visible { rotate: 0deg; scale: 1.05; }
+.rest:focus-visible { outline: 3px solid var(--ground); outline-offset: 4px; }
+@keyframes land { from { opacity: 0; translate: 0 -8cqw; rotate: calc(var(--rz) * 5); scale: 1.16; } }
+@media (min-width: 900px) { .court { grid-template-columns: minmax(0, 29rem) 1fr; align-items: center; min-height: 100svh; } }
+
 /* ---- Arabic: the same page, read from the right ----
    Layout follows the direction by itself (logical insets, grids, flex). What needs saying: arrows point the
    other way, Arabic lines want more air, and the short Arabic word under a name has nothing left to add. */
@@ -344,3 +442,10 @@ html[lang="ar"] :is(.tag__name, .roll__name, .title__ar) { line-height: 1.3; }
 .calm .pile__list h3 { font: 400 1.8rem/1.05 var(--display); }
 .calm .pile__list li > div { display: grid; gap: .6rem; justify-items: start; }
 @media (min-width: 720px) { .calm .pile__list li { grid-template-columns: minmax(0, 20rem) minmax(0, 28rem); align-items: end; gap: 2.5rem; } }
+/* the arch and the courtyard with motion off: the arches stand, the water is a still picture */
+.calm .hero__arch { display: none; }
+.calm .arcade i { scale: 1; }
+.calm .court__garden *, .calm .court__garden *::before, .calm .court__garden *::after { animation: none !important; }
+.calm .jet i { opacity: .9; translate: calc(2cqw + (var(--reach) - 2cqw) * (var(--j) + .7) / 3) 0; }
+.calm .jet b, .calm .ripple { opacity: .4; }
+.calm .ripple { scale: calc((var(--j) + 1) / 3.3); }

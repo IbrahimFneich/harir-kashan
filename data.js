@@ -104,8 +104,15 @@ const FAMILY = {
 /* The version of the site, and what changed in each one, newest first: [version, date, { en: lines, ar: lines }].
    Every change that goes live raises VER by one and puts its note on top, in both languages, written for the people
    who use the site: what they can now do or see, in plain words, with no names in it. tools/check.cjs keeps the two in step. */
-const VER = '1.0.2';
+const VER = '1.0.3';
 const NOTES = [
+  ['1.0.3', '2026-12-26', {
+    en: ['The page now opens through a Persian arch. The arch stays on the first screen, standing where the first carpet unrolls.',
+      'New: a courtyard seen from above, with a star-shaped pool, a fountain, four channels of running water and four carpets beside it. Touch the water and it ripples; open a carpet from there.',
+      'Rows of arches now lead into the courtyard, the shelf and the Visit section, and rise as you reach them.'],
+    ar: ['تُفتح الصفحة الآن من خلال قوس فارسي. ويبقى القوس في الشاشة الأولى، في المكان الذي تنفرد فيه السجادة الأولى.',
+      'جديد: فناء يُرى من الأعلى، فيه حوض على شكل نجمة ونافورة وأربع سواقٍ يجري فيها الماء وأربع سجادات مفروشة بجانبه. المسوا الماء فيتموّج، وافتحوا أي سجادة من هناك.',
+      'صفوف من الأقواس تقود الآن إلى الفناء وإلى الرف وإلى قسم «زورونا»، وترتفع عند الوصول إليها.'] }],
   ['1.0.2', '2026-12-26', {
     en: ['The section of posted prices is gone. A price the shop posted still shows on the catalogue pictures and in the size guide.',
       'On a phone the bar shows every section: Rounds, All carpets, Visit.',
@@ -245,6 +252,8 @@ const WORDS = {
       ['.rounds__text > .rug', 'اسألوا عن المدوّرة'],
       ['.light__text h2', 'أديروها نحو الضوء'],
       ['.light__text h2 + p', 'وبر السجادة يميل في اتجاه واحد، فتبدو فاتحة من طرف الغرفة وغامقة من الطرف الآخر. اسحبوا فوق هذه السجادة، أو مرّوا بها نزولاً، وراقبوا كيف تتغيّر.'],
+      ['.court__text h2', 'الفناء، كما يُرى من الأعلى'],
+      ['.court__text h2 + p', 'هكذا يرسم السجاد الإيراني القديم الحديقة: ماء في الوسط وأربع سواقٍ تخرج منه. وفي كاشان، المدينة التي يحمل المحل اسمها، حديقة من هذا النوع ما زالت قائمة: حديقة فين. المسوا الماء، أو افتحوا سجادة مفروشة بجانبه.'],
       ['.shelf__head h2', 'كل ما على الرف'],
       ['.view__clip figcaption', 'السجادة نفسها في فيديو المحل'],
       ['.shelf__head p', 'تسع عشرة سجادة من صور المحل ومقاطع الفيديو التي نشرها. افتحوا واحدة لتروها مفرودة، واقرأوا ما يُعرف عنها، وراسلوا المحل عنها بالذات.'],

@@ -123,6 +123,16 @@
           "oklch(84% 0.042 50.7)",
           "oklch(95% 0.019 50.7)"
         ]
+      },
+      "court": {
+        "role": "secondary",
+        "displayName": "Courtyard Tile Blue",
+        "canonical": "#12325a"
+      },
+      "water": {
+        "role": "secondary",
+        "displayName": "Pool Turquoise",
+        "canonical": "#23a39f"
       }
     },
     "typographyMeta": {
@@ -198,6 +208,21 @@
         "name": "sheen",
         "value": "follows a mouse or dragging finger, otherwise scroll",
         "purpose": "Silk turned to the light."
+      },
+      {
+        "name": "door-open",
+        "value": "1600ms cubic-bezier(.6, 0, .15, 1), after 800ms",
+        "purpose": "The wall with the arch cut out of it grows from the threshold until the opening is wider than the screen."
+      },
+      {
+        "name": "arch-rise",
+        "value": "1500ms out (frame), 1300ms out with 70ms between arches (arcades)",
+        "purpose": "An arch is drawn or rises from its feet to its point."
+      },
+      {
+        "name": "fountain",
+        "value": "2.1s beat: spray 2.1s, landing ring 0.7s, middle rings 4.2s, channel glints 1.5s linear",
+        "purpose": "The courtyard pool seen from above. Runs only while the garden is on screen."
       }
     ],
     "breakpoints": [
