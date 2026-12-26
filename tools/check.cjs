@@ -65,16 +65,6 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     ok('Escape rolls it back', await page.evaluate(() => !document.querySelector('#view').open && !location.hash.startsWith('#c/')));
 
-    // the rack
-    await page.evaluate(() => document.querySelector('#prices').scrollIntoView()); await page.waitForTimeout(400);
-    ok('twelve posted prices hang on the rack', (await page.$$('.leaf:not(.leaf--cover)')).length === 12);
-    ok('the first price has its offer on the left page, in plain words', (await page.textContent('.leaf--cover .leaf__say')) === 'A wool and silk carpet, 150 × 150 cm, for only $120.');
-    ok('the rack starts on the newest post', (await page.textContent('.rack__where')) === '1 of 12');
-    await page.click('[data-turn="1"]'); await page.waitForTimeout(1600);
-    ok('the next button turns one leaf', (await page.textContent('.rack__where')) === '2 of 12');
-    ok('the left page carries the offer for the price now showing',
-      (await page.textContent('.leaf:nth-child(2) .leaf__say')) === 'A silk carpet, 100 × 100 cm, for $70.');
-
     // rounds
     await page.evaluate(() => document.querySelector('#rounds').scrollIntoView()); await page.waitForTimeout(300);
     await page.evaluate(() => { const d = document.querySelector('.disc').getBoundingClientRect(); scrollBy(0, d.top + d.height / 2 - innerHeight / 2); }); await page.waitForTimeout(300);
@@ -134,11 +124,24 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     await page.evaluate(() => localStorage.removeItem('hk-picks'));
 
     const rough = await page.evaluate(() => {       // emoji, phone numbers in running text, and the commonest dialect words
-      const said = [...document.querySelectorAll('main, .bar, .end')].map(el => el.innerText).join(' ') + ' ' + [...document.querySelectorAll('a[href*="wa.me"]')].map(a => decodeURIComponent(a.href.split('text=')[1] || '')).join(' ');
+      const said = [...document.querySelectorAll('main, .bar, .end')].map(el => el.innerText).join(' ') + ' ' + NOTES.map(n => n[2][document.documentElement.lang].join(' ')).join(' ') + ' ' + [...document.querySelectorAll('a[href*="wa.me"]')].map(a => decodeURIComponent(a.href.split('text=')[1] || '')).join(' ');
       const found = said.match(/\p{Extended_Pictographic}|81876007|(^|\s)(بس|مش|شفت|قديش|بعدها|بعدو|بدي|حالكم|عم|هال\S+|عال\S+|لحقو|ماشي)(?=\s|$|[،.؟!])/gu) || [];
       return [...new Set(found.map(f => f.trim()))];
     });
     ok('English page: no emoji, no phone number in a sentence, no dialect, in what is shown or sent', rough.length === 0, rough);
+    ok('the posted prices section is gone and nothing points to it', await page.evaluate(() => !document.querySelector('#prices, .rack, .leaf') && !document.querySelector('a[href="#prices"]') && [...document.querySelectorAll('.bar nav a')].map(a => a.textContent).join('|') === 'Rounds|All carpets|Visit'));
+    // the version and what is new
+    ok('the newest note is for the version the page shows, and the versions run on without a gap', await page.evaluate(() => document.querySelector('.ver').textContent === `Version ${VER} · What is new` && NOTES[0][0] === VER
+      && NOTES.every((n, i) => n[0] === `1.0.${NOTES.length - 1 - i}` && /^\d{4}-\d\d-\d\d$/.test(n[1]) && (i === 0 || n[1] <= NOTES[i - 1][1]))));
+    ok('every note is written in both languages, line for line', await page.evaluate(() => NOTES.every(n => n[2].en.length > 0 && n[2].en.length === n[2].ar.length && [...n[2].en, ...n[2].ar].every(line => line.trim().length > 20))));
+    await page.evaluate(() => document.querySelector('.ver').scrollIntoView()); await page.click('.ver'); await page.waitForTimeout(400);
+    ok('the version opens what is new: this version in full, the earlier ones folded', await page.evaluate(() => { const sheet = document.querySelector('#notes'), folds = [...sheet.querySelectorAll('details')];
+      return sheet.open && sheet.querySelector('h2').textContent === 'What is new' && sheet.querySelector('h3').textContent.startsWith(`Version ${VER} · `) && sheet.querySelector('h3 + ul').children.length === NOTES[0][2].en.length
+        && sheet.querySelector('h3 + ul li').getBoundingClientRect().height > 10 && folds.length === NOTES.length - 1 && folds.every(d => !d.open); }));
+    await page.click('#notes details summary'); await page.waitForTimeout(200);
+    ok('an earlier version unfolds to its own note', await page.evaluate(() => { const d = document.querySelector('#notes details'); return d.open && d.querySelector('li').textContent === NOTES[1][2].en[0] && d.querySelector('li').getBoundingClientRect().height > 10; }));
+    await page.click('.notes__close'); await page.waitForTimeout(200);
+    ok('and the sheet closes', await page.evaluate(() => !document.querySelector('#notes').open));
 
     // every picture really loaded
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(800);
@@ -165,20 +168,30 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
       requestAnimationFrame(tick);
     }));
     ok('the unroll keeps up while scrolling (95% of frames under 34 ms)', worst < 34, Math.round(worst));
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+    ok('on a phone every section is in the bar, on a row of its own', await page.evaluate(() => { const links = [...document.querySelectorAll('.bar nav a')], mark = document.querySelector('.mark').getBoundingClientRect();
+      const seen = links.map(a => a.getBoundingClientRect()), others = [...document.querySelectorAll('.bar .lang, .bar .list-open:not([hidden])')].map(e => e.getBoundingClientRect());
+      return links.length === 3 && seen.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.top >= mark.bottom - 4 && r.bottom < 100)
+        && seen.every((r, i) => i === 0 || Math.abs(r.top - seen[0].top) < 2) && others.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.bottom <= seen[0].top + 4); }));
+    await page.evaluate(() => localStorage.setItem('hk-picks', '["turquoise-star"]')); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200);
+    ok('and stays there when the list button joins the bar', (await page.textContent('.list-open')) === 'My list (1)' && await page.evaluate(() => { const links = [...document.querySelectorAll('.bar nav a')], mark = document.querySelector('.mark').getBoundingClientRect();
+      const seen = links.map(a => a.getBoundingClientRect()), others = [...document.querySelectorAll('.bar .lang, .bar .list-open:not([hidden])')].map(e => e.getBoundingClientRect());
+      return links.length === 3 && seen.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.top >= mark.bottom - 4 && r.bottom < 100)
+        && seen.every((r, i) => i === 0 || Math.abs(r.top - seen[0].top) < 2) && others.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.bottom <= seen[0].top + 4); }));
+    await page.evaluate(() => localStorage.removeItem('hk-picks'));
   });
 
   await visit(browser, { name: 'motion off', viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async page => {
     ok('with motion off the carpets lie in a plain list', await page.evaluate(() => document.documentElement.classList.contains('calm') && document.querySelector('.pile__list').offsetHeight > 2000));
     ok('all seven are there, each with its price line', (await page.$$('.pile__list .price')).length === 7);
-    ok('nothing is pinned or tilted', await page.evaluate(() => getComputedStyle(document.querySelector('.pile__stage')).position === 'static' && getComputedStyle(document.querySelector('.leaf:not(.leaf--cover)')).transform === 'none'));
-    ok('the prices can still be read', await page.evaluate(() => document.querySelector('.leaf__label .price b').getBoundingClientRect().height > 20));
+    ok('nothing is pinned or tilted', await page.evaluate(() => getComputedStyle(document.querySelector('.pile__stage')).position === 'static' && getComputedStyle(document.querySelector('.disc')).transform === 'none'));
   });
 
   // ---------- the Arabic edition ----------
   await visit(browser, { name: 'Arabic, desktop', query: '?lang=ar', viewport: { width: 1440, height: 900 } }, async page => {
     ok('Arabic reads right to left', await page.evaluate(() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl'));
     ok('the address is clean again, so the choice can be changed', await page.evaluate(() => !location.search));
-    ok('the fixed lines are in Arabic', (await page.textContent('.rack__head h2')) === 'الأسعار كما أعلنها المحل' && (await page.textContent('.hero__say')).includes('بير حسن'));
+    ok('the fixed lines are in Arabic', (await page.textContent('.rounds__text h2')) === 'رحلة الصيد، مدوّرة. أيّ واحدة؟' && (await page.textContent('.hero__say')).includes('بير حسن'));
     ok('reading text is not set in the display face', await page.evaluate(() => getComputedStyle(document.querySelector('.hero__say')).fontFamily.includes('Markazi')));
     await toPile(page, 0.7); await page.waitForTimeout(400);
     ok('a carpet has its Arabic name and its price line', (await page.textContent('.title__ar')) === 'رحلة صيد، كحلي' && (await page.textContent('.tag .price b')) === 'اسألوا عن السعر');
@@ -189,12 +202,6 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(300);
     ok('in Arabic the left arrow goes on to the next carpet', (await page.textContent('#view-name')) === 'خانات الحديقة، أحمر');
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    await page.evaluate(() => document.querySelector('#prices').scrollIntoView()); await page.waitForTimeout(400);
-    ok('a posted price reads the way the shop writes it, with its Arabic date', (await page.textContent('.leaf:nth-child(2) .price b')) === '120$' && (await page.textContent('.leaf:nth-child(2) .leaf__date')).includes('23 كانون الأول 2026'));
-    await page.click('[data-turn="1"]'); await page.waitForTimeout(1600);
-    ok('the rack counts in Arabic', (await page.textContent('.rack__where')) === '2 من 12');
-    ok('and hangs from the right: a turned leaf swings the other way', await page.evaluate(() => /rotateY\(1[67]\d/.test(document.querySelector('.leaf:nth-child(2)').style.transform) && parseFloat(getComputedStyle(document.querySelector('.leaf')).transformOrigin) > 100));
-    ok('the offer on the facing page is in plain Arabic', (await page.textContent('.leaf:nth-child(2) .leaf__say')) === 'سجادة حرير، قياس 100 × 100، بـ 70$.');
     await page.evaluate(() => document.querySelector('#shelf').scrollIntoView()); await page.waitForTimeout(600);
     ok('the shelf is in Arabic', (await page.textContent('.roll__name')) === 'رحلة صيد، كحلي' && (await page.textContent('.roll__price')) === 'اسألوا عن السعر');
     await page.click('.roll[data-open="pastel-dome"]'); await page.waitForTimeout(1500);
@@ -207,7 +214,7 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('an opened still is in Arabic too', (await page.textContent('#view-name')).startsWith('من فيديو') && (await page.textContent('.pick')) === 'أضيفوها إلى قائمتي');
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     const rough = await page.evaluate(() => {       // emoji, phone numbers in running text, and the commonest dialect words
-      const said = [...document.querySelectorAll('main, .bar, .end')].map(el => el.innerText).join(' ') + ' ' + [...document.querySelectorAll('a[href*="wa.me"]')].map(a => decodeURIComponent(a.href.split('text=')[1] || '')).join(' ');
+      const said = [...document.querySelectorAll('main, .bar, .end')].map(el => el.innerText).join(' ') + ' ' + NOTES.map(n => n[2][document.documentElement.lang].join(' ')).join(' ') + ' ' + [...document.querySelectorAll('a[href*="wa.me"]')].map(a => decodeURIComponent(a.href.split('text=')[1] || '')).join(' ');
       const found = said.match(/\p{Extended_Pictographic}|81876007|(^|\s)(بس|مش|شفت|قديش|بعدها|بعدو|بدي|حالكم|عم|هال\S+|عال\S+|لحقو|ماشي)(?=\s|$|[،.؟!])/gu) || [];
       return [...new Set(found.map(f => f.trim()))];
     });
@@ -227,6 +234,15 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     const [tag, cloth] = await page.evaluate(() => ['.tag', '.roller'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
     ok('the Arabic tag sits under the carpet and fits the screen', tag.top >= cloth.bottom + 8 && tag.bottom <= 844 && tag.left >= 0 && tag.right <= 390, tag);
     ok('the phone number still reads left to right', await page.evaluate(() => getComputedStyle(document.querySelector('.visit__phone')).direction === 'ltr'));
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+    ok('in Arabic too every section is in the phone bar', (await page.textContent('.bar nav')).replace(/\s+/g, ' ').trim() === 'المدوّرة كل السجاد زورونا' && await page.evaluate(() => { const links = [...document.querySelectorAll('.bar nav a')], mark = document.querySelector('.mark').getBoundingClientRect();
+      const seen = links.map(a => a.getBoundingClientRect()), others = [...document.querySelectorAll('.bar .lang, .bar .list-open:not([hidden])')].map(e => e.getBoundingClientRect());
+      return links.length === 3 && seen.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.top >= mark.bottom - 4 && r.bottom < 100)
+        && seen.every((r, i) => i === 0 || Math.abs(r.top - seen[0].top) < 2) && others.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.bottom <= seen[0].top + 4); }));
+    await page.evaluate(() => document.querySelector('.ver').scrollIntoView()); await page.tap('.ver'); await page.waitForTimeout(400);
+    ok('what is new is in Arabic', await page.evaluate(() => { const sheet = document.querySelector('#notes'); return sheet.open && document.querySelector('.ver').textContent === `الإصدار ${VER} · ما الجديد` && sheet.querySelector('h2').textContent === 'ما الجديد'
+      && sheet.querySelector('h3 + ul li').textContent === NOTES[0][2].ar[0] && sheet.getBoundingClientRect().right <= innerWidth + 1; }));
+    await page.tap('.notes__close'); await page.waitForTimeout(200);
   });
 
   // what comes from outside the page: the address, and what an earlier visit saved

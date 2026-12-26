@@ -79,51 +79,6 @@
           "oklch(95% 0.012 89.1)"
         ]
       },
-      "rack-ground": {
-        "role": "section ground",
-        "displayName": "Rack Cream",
-        "canonical": "#efe3c8",
-        "tonalRamp": [
-          "oklch(15% 0.023 86.9)",
-          "oklch(26% 0.032 86.9)",
-          "oklch(38% 0.038 86.9)",
-          "oklch(49% 0.038 86.9)",
-          "oklch(61% 0.038 86.9)",
-          "oklch(72% 0.032 86.9)",
-          "oklch(84% 0.021 86.9)",
-          "oklch(95% 0.010 86.9)"
-        ]
-      },
-      "rack-ink": {
-        "role": "section ink",
-        "displayName": "Rack Brown",
-        "canonical": "#2a1610",
-        "tonalRamp": [
-          "oklch(15% 0.021 37.5)",
-          "oklch(26% 0.030 37.5)",
-          "oklch(38% 0.035 37.5)",
-          "oklch(49% 0.035 37.5)",
-          "oklch(61% 0.035 37.5)",
-          "oklch(72% 0.030 37.5)",
-          "oklch(84% 0.019 37.5)",
-          "oklch(95% 0.009 37.5)"
-        ]
-      },
-      "rack-accent": {
-        "role": "section accent",
-        "displayName": "Rack Red",
-        "canonical": "#8c1c26",
-        "tonalRamp": [
-          "oklch(15% 0.088 22.0)",
-          "oklch(26% 0.125 22.0)",
-          "oklch(38% 0.147 22.0)",
-          "oklch(49% 0.147 22.0)",
-          "oklch(61% 0.147 22.0)",
-          "oklch(72% 0.125 22.0)",
-          "oklch(84% 0.081 22.0)",
-          "oklch(95% 0.037 22.0)"
-        ]
-      },
       "light-ground": {
         "role": "section ground",
         "displayName": "Deep Burgundy",
@@ -230,11 +185,6 @@
         "purpose": "An opened carpet unrolls once. In the pile, scroll drives the unroll for 55% of each step."
       },
       {
-        "name": "rack-turn",
-        "value": "rotateY(-171deg), tied to scroll",
-        "purpose": "A price leaf turns on its left edge."
-      },
-      {
         "name": "roll-out",
         "value": "620ms cubic-bezier(.5, 0, .8, .4)",
         "purpose": "The round carpet leaves to the left."
@@ -293,7 +243,7 @@
       "name": "Arrow button",
       "kind": "button",
       "refersTo": "turn",
-      "description": "Previous and next, on the rack and in the opened carpet.",
+      "description": "Previous and next, in the opened carpet.",
       "html": "<button type=\"button\" class=\"ds-turn\" aria-label=\"Next price\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 5l7 7-7 7\"/></svg></button>",
       "css": ".ds-turn { all: unset; box-sizing: border-box; cursor: pointer; width: 2.9rem; height: 2.9rem; margin: 4px; border-radius: 50%; display: grid; place-items: center; color: var(--ink, #f3dfb4); border: 1px solid currentColor; box-shadow: 0 0 0 3px var(--ground, #4d0d19), 0 0 0 4px currentColor; transition: background-color .4s var(--out, cubic-bezier(.16, 1, .3, 1)), color .4s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-turn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-turn:hover { background: var(--ink, #f3dfb4); color: var(--ground, #4d0d19); } .ds-turn:focus-visible { outline: 2px solid var(--accent, #e9b54a); outline-offset: 7px; }"
     },
@@ -345,7 +295,7 @@
   ],
   "narrative": {
     "northStar": "The Shop Floor, Seen From Above",
-    "overview": "One carpet lies on top at a time, and the page takes its dye. The visitor looks down at the shop's pile: a carpet unrolls over the last one, and the ground, the lettering and the price all change colour with it. The carpets are large and flat to the eye; everything else is thin line and lettering.\n\nThe interface is made from parts of a carpet. Frames are guard stripes, the thin doubled lines of a carpet's border. Primary actions, and the tag beside each carpet, are small rugs with a fringe at both ends. Lalezar shouts names and prices like a shop poster, in Arabic and Latin alike, and Markazi Text does the quiet talking.\n\nMovement copies the shop's hands: unroll, turn the rack, roll in a round one, turn the pile to the light. The build is not dark-only or cream-only. Its ground is whatever the carpet, or the section, calls for.",
+    "overview": "One carpet lies on top at a time, and the page takes its dye. The visitor looks down at the shop's pile: a carpet unrolls over the last one, and the ground, the lettering and the price all change colour with it. The carpets are large and flat to the eye; everything else is thin line and lettering.\n\nThe interface is made from parts of a carpet. Frames are guard stripes, the thin doubled lines of a carpet's border. Primary actions, and the tag beside each carpet, are small rugs with a fringe at both ends. Lalezar shouts names and prices like a shop poster, in Arabic and Latin alike, and Markazi Text does the quiet talking.\n\nMovement copies the shop's hands: unroll, roll in a round one, turn the pile to the light, throw one on the pile. The build is not dark-only or cream-only. Its ground is whatever the carpet, or the section, calls for.",
     "keyCharacteristics": [
       "Colour arrives as a set of three (ground, ink, accent), chosen per carpet.",
       "Flat dyed grounds; depth belongs to carpets and other physical objects.",
@@ -410,7 +360,7 @@
       "Do give every moving scene a still form under `.calm`."
     ],
     "donts": [
-      "Don't put soft shadows under rugs, tags or chips; shadows belong to carpets, rolls, the rack's floor and the glass.",
+      "Don't put soft shadows under rugs, tags or chips; shadows belong to carpets, rolls and the glass.",
       "Don't use a gradient as decoration. Gradients here draw thread, woven linen, the round of a roll, a shadow on the floor and light on silk.",
       "Don't put the price of a similar carpet on a photographed one.",
       "Don't blend ink or accent between two carpets.",

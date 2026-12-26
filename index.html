@@ -12,12 +12,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#prices">Skip to the prices</a>
+<a class="skip" href="#shelf">Skip to the carpets</a>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="Harir Kashan, back to the top"><span lang="ar" dir="rtl">حرير كاشان</span></a>
   <nav aria-label="Sections">
-    <a href="#prices">Prices</a>
     <a href="#rounds">Rounds</a>
     <a href="#shelf">All carpets</a>
     <a href="#visit">Visit</a>
@@ -54,22 +53,6 @@
       <p class="pile__hint" aria-hidden="true">scroll to unroll</p>
     </div>
     <ol class="pile__list"></ol>
-  </section>
-
-  <!-- 2. The rack: the prices the shop posted, on hinged leaves like its hanging rack. -->
-  <section class="rack" id="prices" style="--ground:#efe3c8;--ink:#2a1610;--accent:#8c1c26">
-    <div class="rack__stage">
-      <div class="rack__head">
-        <h2>What the shop said it costs</h2>
-        <p>These twelve prices are the shop’s own, taken from its TikTok posts, each with its date. Where a picture carries a price sticker, the shop put it there.</p>
-        <p class="rack__where" aria-hidden="true"></p>
-      </div>
-      <ol class="leaves"></ol>
-      <div class="rack__turn">
-        <button type="button" class="turn" data-turn="-1" aria-label="Previous price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="turn" data-turn="1" aria-label="Next price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
   </section>
 
   <!-- 3. Sizes: the sizes the shop named in its posts, drawn to scale. -->
@@ -162,6 +145,7 @@
 <footer class="end">
   <div class="fringe" aria-hidden="true"></div>
   <p>A first version of the site, made for Harir Kashan. Every photo, clip and price comes from the shop’s own Instagram and TikTok posts; where the shop gave no price, the page asks.</p>
+  <button type="button" class="plain ver"></button>
 </footer>
 
 <!-- A carpet, opened. -->
@@ -194,6 +178,13 @@
   <ul class="list__rows"></ul>
   <a class="rug rug--big list__send" href="https://wa.me/96181876007"></a>
   <button type="button" class="plain list__clear"></button>
+</dialog>
+
+<!-- What is new: every version of the site and what changed in it. Opened from the version at the foot of the page. -->
+<dialog class="list notes" id="notes" aria-labelledby="notes-name">
+  <button type="button" class="notes__close plain"></button>
+  <h2 id="notes-name"></h2>
+  <div class="notes__body"></div>
 </dialog>
 
 <noscript><p class="noscript">This page needs JavaScript to unroll the carpets. You can still reach the shop: <a href="https://wa.me/96181876007">WhatsApp +961 81 876 007</a>.</p></noscript>

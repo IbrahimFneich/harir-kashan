@@ -7,9 +7,6 @@ colors:
   accent: "#e9b54a"
   thread: "#f1ead9"
   linen: "#dccfae"
-  rack-ground: "#efe3c8"
-  rack-ink: "#2a1610"
-  rack-accent: "#8c1c26"
   light-ground: "#2a0a10"
   light-ink: "#f6e3cf"
   light-accent: "#f0b99a"
@@ -80,10 +77,6 @@ components:
   view-close-hover:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.ground}"
-  leaf-label:
-    backgroundColor: "{colors.rack-ink}"
-    textColor: "{colors.rack-ground}"
-    padding: "0.6rem 0.85rem 0.75rem"
 ---
 
 # Design System: Harir Kashan
@@ -96,7 +89,7 @@ One carpet lies on top at a time, and the page takes its dye. The visitor looks 
 
 The interface is made from parts of a carpet. Frames are guard stripes, the thin doubled lines of a carpet's border. Primary actions, and the tag beside each carpet, are small rugs with a fringe at both ends. Lalezar shouts names and prices like a shop poster, in Arabic and Latin alike, and Markazi Text does the quiet talking.
 
-Movement copies the shop's hands: unroll, turn the rack, roll in a round one, turn the pile to the light. The build is not dark-only or cream-only. Its ground is whatever the carpet, or the section, calls for.
+Movement copies the shop's hands: unroll, roll in a round one, turn the pile to the light, throw one on the pile. The build is not dark-only or cream-only. Its ground is whatever the carpet, or the section, calls for.
 
 **Key Characteristics:**
 - Colour arrives as a set of three (ground, ink, accent), chosen per carpet.
@@ -120,13 +113,11 @@ The three working names are `--ground`, `--ink` and `--accent`. Their values cha
 ### Neutral
 - **Gold Cream** (#f3dfb4): the starting ink, for all text, lines and rug fills on wine.
 - **Fringe Thread** (#f1ead9): the carpets' own fringe. It does not change with the dye.
-- **Linen Back** (#dccfae): the woven underside of a turned rack leaf.
 
 ### Section sets
 
 | Section | Ground | Ink | Accent | Source |
 |:--|:--|:--|:--|:--|
-| Rack | #efe3c8 | #2a1610 | #8c1c26 | its own |
 | Rounds (start) | #0a1030 | #f3e4bf | #e0aa3e | round-navy |
 | Light | #2a0a10 | #f6e3cf | #f0b99a | its own |
 | Shelf | #3c271e | #f0dab2 | #dfae70 | walnut-moon |
@@ -161,7 +152,7 @@ From `data.js`. The first seven are the pile, in order.
 - **Rounds:** the section takes the picked round's set, over 1s.
 - **Opened carpet:** the dialog takes that carpet's set at once.
 - **Bar:** it copies the ink and ground of whatever section lies under it.
-- Rack, light, shelf, home, visit and footer keep fixed sets.
+- Light, shelf, home, visit and footer keep fixed sets.
 
 ### Named Rules
 
@@ -181,9 +172,9 @@ Lalezar is Iranian poster lettering with one weight, drawn for Arabic and Latin 
 ### Hierarchy
 
 - **Display** (400, min(36vw, 16.5svh), 1): the shop's Arabic name in the first view, in accent, as two stacked words. In the wide pile layout it is one line across the page (min(21vw, 34svh), 1.05). It is sized by the screen and has no rem ceiling; no other lettering passes 6rem. A carpet's Arabic name there is clamp(3rem, 5vw, 5.5rem), 1.15.
-- **Headline** (400, clamp(2.2rem, 1.5rem + 3.4vw, 4.2rem), 1): section headings, balanced. The rack, light and opened-carpet headings run slightly smaller.
+- **Headline** (400, clamp(2.2rem, 1.5rem + 3.4vw, 4.2rem), 1): section headings, balanced. The light and opened-carpet headings run slightly smaller.
 - **Price** (400, clamp(2.4rem, 1.9rem + 2vw, 3.4rem), 0.95, tabular figures): the amount, or "Ask the price", in accent.
-- **Title** (400, 1.5rem, 1.05): the carpet's name on its tag; shelf names are 1.3rem. The shop's captions on the rack are larger (clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem), 1.3).
+- **Title** (400, 1.5rem, 1.05): the carpet's name on its tag; shelf names are 1.3rem.
 - **Body** (400, clamp(1.25rem, 1.12rem + 0.5vw, 1.45rem), 1.3): reading text. The paragraph under a heading stops at 34em; the first view's sentence stops at 24em and an opened carpet's note at 30em.
 - **Label** (400, 1.15rem, 1): rug text. The small rug is 1rem; the big rug is clamp(1.25rem, 1rem + 1vw, 1.7rem).
 
@@ -197,11 +188,11 @@ Lalezar is Iranian poster lettering with one weight, drawn for Arabic and Latin 
 
 The page is one column of full-width scenes with a shared side margin (`--pad`, clamp(1.25rem, 6vw, 5rem)). There is no maximum page width; text blocks carry their own limits.
 
-- **Pinned scenes:** the pile and the rack hold a full-height stage (100svh) while the page scrolls. The pile gives each carpet 130svh of scroll, the rack gives each price 62svh.
+- **Pinned scene:** the pile holds a full-height stage (100svh) while the page scrolls, and gives each carpet 130svh of scroll.
 - **First view:** the name runs the width of the page right under the roll, and the first carpet unrolls down over it. The shop's line, one sentence and the WhatsApp rug sit at the foot.
 - **Pile, wide (`(min-width: 1240px) and (min-aspect-ratio: 3/2)`):** three columns: the title left, the carpet centred, the tag right. `--side` is the room left on each side of the carpet and sets both text widths (the tag stops at 23rem).
 - **Pile, anything narrower or taller:** the carpet lies above and the tag is centred at the bottom.
-- **Other scenes, 900px and up:** they split in two. The rack is 1.62 to 1, the light 1.2 to 0.8, the opened carpet 1.15 to 0.85.
+- **Other scenes, 900px and up:** they split in two. The light is 1.2 to 0.8, the opened carpet 1.15 to 0.85.
 - **720px and up:** the bar shows its WhatsApp rug.
 - **Shelf:** an auto-filled grid with columns of at least min(40vw, 11.5rem), aligned at the bottom, 3rem between rows.
 - **Home:** a sideways strip of pictures, min(64svh, 34rem) high, with 1rem gaps.
@@ -211,7 +202,7 @@ Carpet size follows both the screen and the carpet's own proportion (`--ratio`, 
 
 ## Elevation & Depth
 
-Grounds are flat. Depth comes from real perspective (1500px over the floor, 1700px at the rack) and from soft shadows under things that would cast one: a carpet, a roll, a round, the magnifying glass, and the rack as a whole. Rugs, tags and dots cast none.
+Grounds are flat. Depth comes from real perspective (1500px over the floor) and from soft shadows under things that would cast one: a carpet, a roll, a round and the magnifying glass. Rugs, tags and dots cast none.
 
 ### Shadow Vocabulary
 
@@ -220,18 +211,16 @@ Grounds are flat. Depth comes from real perspective (1500px over the floor, 1700
 - **Round** (`drop-shadow(0 26px 28px rgb(0 0 0 / .5))`): the large round carpet.
 - **Glass** (`0 18px 30px rgb(0 0 0 / .5)`): the magnifying glass, with its guard stripe.
 
-Rack leaves carry no shadow of their own, because it breaks the depth order at the hinge. The stack has one soft shadow on the floor behind it, drawn as a radial gradient.
 
 ### Motion
 
 The four motions share one settling curve in CSS (`--out`, cubic-bezier(.16, 1, .3, 1)) or are tied directly to scroll.
 
 - **The unroll:** class `Roller` in `app.js` cuts a carpet into 30 hinged strips that curl with the underside out. Each strip shades from its neighbour's tone to its own, so the roll reads as round. Strips overlap by 1.2px, but each places its picture from its own unpadded box, so the carpet's face has no jumps at the joints. About 6.5 strips are let out at rest. In the pile, scroll drives it for 55% of each step and the rest is for looking. An opened carpet plays it once in 1.1s.
-- **The rack turn:** scroll turns each price leaf 171 degrees on its left edge; the arrows move one leaf. A cover leaf opens the stack, so the left page always carries the caption for the price on the right.
 - **The roll-in:** the round leaves to the left in 0.62s and the new one rolls in from the right in 1.15s. While the page scrolls, the round turns with its place on screen, up to 55 degrees, and stands straight when centred.
 - **The turn to the light:** brightness and a soft-light sheen follow a mouse or a dragging finger, and otherwise the scroll position. Up and down swipes still scroll the page.
 
-With `prefers-reduced-motion`, `app.js` puts `.calm` on the root element: the pile becomes a plain list, the rack a sideways strip, shelf carpets lie open, rounds swap in place, the light stands still, and clips wait for their controls. A media query cuts every transition and animation to .01ms.
+With `prefers-reduced-motion`, `app.js` puts `.calm` on the root element: the pile becomes a plain list, shelf carpets lie open, rounds swap in place, the light stands still, and clips wait for their controls. A media query cuts every transition and animation to .01ms.
 
 ### Named Rules
 
@@ -241,7 +230,7 @@ With `prefers-reduced-motion`, `app.js` puts `.calm` on the root element: the pi
 
 ## Shapes
 
-Rectangles have square corners, like a woven edge. Circles are true circles (50%) and belong to round things: round carpets, their colour swatches, the arrow buttons and the glass. The only softened ends are on the rolls and the rack's rail.
+Rectangles have square corners, like a woven edge. Circles are true circles (50%) and belong to round things: round carpets, their colour swatches, the arrow buttons and the glass. The only softened ends are on the rolls.
 
 - **Guard stripe:** a 1px line, a 3px gap, a second 1px line. Tags and home pictures use a border plus an offset outline; rugs draw the line inside; arrow buttons, the close button and the glass draw it with rings.
 - **Fringe:** repeating threads made with a CSS gradient. Carpets use 1px threads with 2px gaps in Fringe Thread, in whole pixels so the threads do not bunch; rugs and tags use 1.5px every 4.5px in ink; the footer uses 2px every 6px, fading out. A carpet whose photo already ends in a fringe is marked `ownFringe` in `data.js` and gets none drawn.
@@ -277,15 +266,11 @@ A square 1px outlined chip with a round swatch of the carpet's ground and its na
 
 ### Price
 
-Large accent Lalezar with a line of small text under it. For a priced carpet it is the amount, then when and where the shop posted it. Otherwise it reads "Ask the price" in the same size, and for a carpet with `like` in `data.js`, the note says it is not posted and that one like it is in the shop's video, with the date. No photographed carpet has its own price today. On a rack leaf the amount takes the leaf's text colour instead of accent.
+Large accent Lalezar with a line of small text under it. For a priced carpet it is the amount, then when and where the shop posted it. Otherwise it reads "Ask the price" in the same size, and for a carpet with `like` in `data.js`, the note says it is not posted and that one like it is in the shop's video, with the date. No photographed carpet has its own price today.
 
 ### Tag
 
 The label beside the top carpet, itself a small rug: ground fill, guard stripe, a 0.6rem ink fringe at both ends, then name, price, one rug and one plain link. It has no shadow. In the wide pile layout the name moves out to the large title.
-
-### Rack leaf
-
-A posted price on a hinged leaf: the video frame above, an ink label below with the amount, size, date and links. Its linen back carries the shop's own caption for the next price, in Lalezar. The leaves hang from an ink rail that runs over both pages from 900px. Below that the back is blank.
 
 ### Shelf roll
 
@@ -329,7 +314,7 @@ A 2px accent ring, 4px out, on everything that can be reached by keyboard (6px o
 
 ### Don't:
 
-- **Don't** put soft shadows under rugs, tags or chips; shadows belong to carpets, rolls, the rack's floor and the glass.
+- **Don't** put soft shadows under rugs, tags or chips; shadows belong to carpets, rolls and the glass.
 - **Don't** use a gradient as decoration. Gradients here draw thread, woven linen, the round of a roll, a shadow on the floor and light on silk.
 - **Don't** put the price of a similar carpet on a photographed one.
 - **Don't** blend ink or accent between two carpets.
@@ -343,7 +328,7 @@ A 2px accent ring, 4px out, on everything that can be reached by keyboard (6px o
 The page exists twice in the same world: English, left to right, and Arabic, right to left. Nothing about colour, type faces, frames or motion changes; these rules are what the second direction adds.
 
 - **Mirror by direction, not by hand.** Positions use logical insets, grids and flex, so `dir="rtl"` moves the title to the right and the price tag to the left without a second layout.
-- **The rack is bound on the right.** In Arabic the leaves hinge on their right edge and turn the other way (`way` in `app.js`), round carpets roll in from the left, and "next" is the left arrow, on screen and on the keyboard.
+- **Motion follows the reading direction.** In Arabic round carpets roll in from the left (`way` in `app.js`), and "next" is the left arrow, on screen and on the keyboard.
 - **Carpets never flip.** Photos, the unroll and the light are the same in both directions.
 - **Two Arabic voices.** A phrase marked `lang="ar"` (names, the shop's lines) is Lalezar in both editions; Arabic reading text is Markazi Text at a line height of 1.6.
 - **Numbers keep their order.** Prices are written the shop's way in Arabic (`120$`) and, like the phone number and the counter, are held left to right. Dates use Levantine month names with Western digits.
@@ -362,3 +347,9 @@ The page exists twice in the same world: English, left to right, and Arabic, rig
 - **Same carpet, same roll.** The four carpets rebuilt from reel frames (HK-16 to HK-19) behave like the other fifteen: rolled on the shelf, unrolled when opened. Two are not 2 to 3: the dome is 1.575, the long sun 2.0625 (`ratio` in `data.js`); the opened carpet shrinks its width so the whole length stays on screen.
 - **The reel beside the carpet.** Where the shop filmed a carpet, a small upright clip (`.view__clip`, 6.6rem wide, 9 to 16) sits under the note with one line, "The same carpet in the shop's reel". It wears the guard stripe of the room photos, plays muted in a loop while the carpet is open, stops when it is rolled back, and shows controls instead of playing when motion is off.
 - **Said plainly.** A rebuilt picture carries its own source line: "laid flat from one frame of the shop's reel, so small details can differ".
+
+## Version 1.0.2 (26 December 2026)
+
+- **The rack is gone.** The owner disliked the section of posted prices on hinged leaves, so it was removed with its colours, its leaf component and the rack turn. Four motions remain: the unroll, the roll-in, the turn to the light, the throw.
+- **The phone bar has two rows.** Under 480px the name and the language switch (and the list button, when there is one) share the first row; the sections (Rounds, All carpets, Visit) take a row of their own, so none is hidden. The pile's counter sits below that row.
+- **What is new.** The foot of the page ends with one plain button, "Version 1.0.2 · What is new". It opens the same sheet as the pick list (wine and gold, from the reading side's far edge): this version's note as a short list under a Lalezar line with the version and its date, earlier versions folded under a hairline each. Nothing in it moves.
