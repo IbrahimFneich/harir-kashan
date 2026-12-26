@@ -13,6 +13,8 @@
 </head>
 <body>
 <a class="skip" href="#shelf">Skip to the carpets</a>
+<!-- The doorway: the page opens seen through a Persian arch, and the wall around it then moves out of the way. -->
+<div class="door" aria-hidden="true"><i></i></div>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="Harir Kashan, back to the top"><span lang="ar" dir="rtl">حرير كاشان</span></a>
@@ -32,6 +34,8 @@
   <section class="pile" id="pile" aria-label="Carpets, one at a time">
     <div class="pile__stage">
       <div class="hero">
+        <!-- the same arch, standing where the carpet will lie: two thin lines, with legs that fade toward the floor -->
+        <div class="hero__arch" aria-hidden="true"><svg viewBox="0 0 200 110"><path d="M0 110A55 55 0 0 1 12.9 74.6A351 351 0 0 1 100 0A351 351 0 0 1 187.1 74.6A55 55 0 0 1 200 110"/><path d="M0 110A55 55 0 0 1 12.9 74.6A351 351 0 0 1 100 0A351 351 0 0 1 187.1 74.6A55 55 0 0 1 200 110"/></svg><i></i></div>
         <h1><span class="hero__ar" lang="ar" dir="rtl"><span>حرير</span> <span>كاشان</span></span><span class="hero__en">Harir Kashan</span></h1>
         <div class="hero__foot">
           <div>
@@ -98,8 +102,22 @@
     </div>
   </section>
 
+  <!-- The courtyard: a Persian garden seen from above. A star pool with a fountain, four channels, four carpets. -->
+  <section class="court" id="court" style="--ground:#12325a;--ink:#f4ead3;--accent:#7fdccf">
+    <div class="arcade" aria-hidden="true" style="--wall:#2a0a10"></div>
+    <div class="court__text">
+      <h2>The courtyard, seen from above</h2>
+      <p>Old Persian carpets draw a garden this way: water in the middle and four channels running from it. Kashan, the city in the shop’s name, still has such a garden, the Fin Garden. Touch the water, or open a carpet lying beside it.</p>
+    </div>
+    <div class="court__garden">
+      <i class="rill" style="--q:0" aria-hidden="true"></i><i class="rill" style="--q:1" aria-hidden="true"></i><i class="rill" style="--q:2" aria-hidden="true"></i><i class="rill" style="--q:3" aria-hidden="true"></i>
+      <div class="pool" aria-hidden="true"><div class="pool__water"></div></div>
+    </div>
+  </section>
+
   <!-- 5. The shelf: every carpet, rolled; touch one and it lets out. -->
   <section class="shelf" id="shelf" style="--ground:#3c271e;--ink:#f0dab2;--accent:#dfae70">
+    <div class="arcade" aria-hidden="true" style="--wall:#12325a"></div>
     <div class="shelf__head">
       <h2>Everything on the shelf</h2>
       <p>Nineteen carpets from the shop’s photos and reels. Open one to see it flat, read what is known about it, and message the shop about that carpet.</p>
@@ -130,6 +148,7 @@
 
   <!-- 8. Visit -->
   <section class="visit" id="visit" style="--ground:#4d0d19;--ink:#f3dfb4;--accent:#e9b54a">
+    <div class="arcade" aria-hidden="true" style="--wall:#d8d2c5"></div>
     <h2>One message, and it is yours</h2>
     <a class="visit__phone" href="tel:+96181876007" dir="ltr">+961 81 876 007</a>
     <a class="rug rug--big" data-wa="hello" href="https://wa.me/96181876007">Write to the shop on WhatsApp</a>

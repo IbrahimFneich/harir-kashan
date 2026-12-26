@@ -120,6 +120,7 @@ The three working names are `--ground`, `--ink` and `--accent`. Their values cha
 |:--|:--|:--|:--|:--|
 | Rounds (start) | #0a1030 | #f3e4bf | #e0aa3e | round-navy |
 | Light | #2a0a10 | #f6e3cf | #f0b99a | its own |
+| Courtyard | #12325a | #f4ead3 | #7fdccf | tile blue and pool turquoise (1.0.3) |
 | Shelf | #3c271e | #f0dab2 | #dfae70 | walnut-moon |
 | Home | #d8d2c5 | #243248 | #2f6a8c | pearl-medallion |
 | Visit | #4d0d19 | #f3dfb4 | #e9b54a | starting set |
@@ -353,3 +354,17 @@ The page exists twice in the same world: English, left to right, and Arabic, rig
 - **The rack is gone.** The owner disliked the section of posted prices on hinged leaves, so it was removed with its colours, its leaf component and the rack turn. Four motions remain: the unroll, the roll-in, the turn to the light, the throw.
 - **The phone bar has two rows.** Under 480px the name and the language switch (and the list button, when there is one) share the first row; the sections (Rounds, All carpets, Visit) take a row of their own, so none is hidden. The pile's counter sits below that row.
 - **What is new.** The foot of the page ends with one plain button, "Version 1.0.2 · What is new". It opens the same sheet as the pick list (wine and gold, from the reading side's far edge): this version's note as a short list under a Lalezar line with the version and its date, earlier versions folded under a hairline each. Nothing in it moves.
+
+## Version 1.0.3 (26 December 2026): the Persian arch and the courtyard
+
+The owner asked for "some persian arch and persian fountain, for styling and creativity purposes, with some motions". The floor seen from above stays the world; what was added is the house around it.
+
+- **One arch.** A four-centred arch: a round haunch (radius 55 of a 200 span, 40 degrees), then a long flat arc (radius 351) to a point, rise 110. It is never stretched; its width comes from the first carpet (`--arch-w`), so a phone and a wide screen show the same arch.
+- **The doorway.** On load a wall (#33070f, a shade under Logo Wine) covers the screen with that arch cut out of it, so the first thing seen is a rolled carpet in a doorway. After 0.8 s the wall grows from the threshold for 1.6 s until the opening is wider than the screen, then it is gone. It never takes a click. Off with reduced motion.
+- **The frame.** The same arch stays on the first screen as two 1px lines 5px apart (the guard stripe), at 70% strength, drawn from the feet up in 1.5 s. Its legs fade out toward the floor so they never cross the lines of text at the foot. It fades with the name as the first carpet unrolls.
+- **Arcades.** A row of small arches at the top of the courtyard, the shelf and Visit. The row is painted in the colour of the section being left, so it reads as that room's wall with the next room showing through. Each bay has a hairline round its opening, two frieze lines above and a small diamond in each spandrel. A bay is about two thirds as wide as it is tall; the count follows the width (5 on a phone, 13 at 1440px). Each arch rises from its feet (1.3 s, 70 ms apart) when the row comes into view, once.
+- **The courtyard.** Between the light and the shelf. Ground #12325a (tile blue), ink #f4ead3, accent #7fdccf. The garden is a square in guard stripes on brick paving (#e5d6b4): four channels (water #23a39f, stone #f7efdc), an eight-point star pool where they meet, cypresses along one channel, and four of the shop's carpets lying in the quarters. Everything inside is sized in `cqw`, so it is one drawing at every size.
+- **The fountain.** Seen from above: three rings leave the middle, eight jets throw three drops each (a drop grows to 1.55 times as it rises toward the eye, then shrinks and lands in a ring), glints drift outward along the channels and two small jets bubble in each. A pointer or finger in the pool leaves a double ring that clears itself. The carpets are thrown down (the catalogue's throw) the first time the garden is seen. Everything pauses while the garden is off screen; with reduced motion it is a still picture.
+- **Carpets there are buttons.** Each opens the carpet like the shelf does, and carries the carpet's name for a screen reader. Focus is a 3px ring in the section's blue, because the turquoise accent does not read on the paving.
+- **Copy.** Two sentences of general knowledge (garden carpets draw a garden from above; Kashan has the Fin Garden). Nothing is claimed about the shop.
+

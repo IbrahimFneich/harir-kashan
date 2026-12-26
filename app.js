@@ -1,6 +1,8 @@
 'use strict';
 /* Harir Kashan. Each motion is something the shop does with a carpet:
-   the unroll (Roller), the roll-in (rounds), the turn to the light (sheen), the throw (stills). */
+   the unroll (Roller), the roll-in (rounds), the turn to the light (sheen), the throw (stills).
+   The house around them is Persian and moves too: arches that rise (the doorway, the frame, the arcades)
+   and the courtyard's fountain. Those are drawn in style.css; this file only starts and stops them. */
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -282,6 +284,32 @@ cloth.addEventListener('pointermove', e => {
 });
 for (const end of ['pointerleave', 'pointerup', 'pointercancel']) cloth.addEventListener(end, () => { hovering = false; });
 
+/* ---------- the courtyard: four carpets beside the pool, the fountain, and water that answers a finger ---------- */
+const garden = $('.court__garden'), pool = $('.pool'), water = $('.pool__water');
+const REST = [['red-panels', 6, 5, -4], ['navy-hunt', 71, 6, 3], ['burgundy-crown', 5.5, 60, 2.5], ['black-rose', 71.5, 59.5, -3]];   // carpet, left %, top %, lean in degrees
+garden.insertAdjacentHTML('beforeend', REST.map(([id, x, y, lean], i) =>
+  `<button type="button" class="rest" data-open="${id}" aria-label="${nameOf(CARPETS.find(c => c.id === id))}" style="--face:url(img/c/${id}.webp);--x:${x}%;--y:${y}%;--rz:${lean}deg;--i:${i}"></button>`).join(''));
+// three rings leaving the middle, and eight jets of three drops each with the ring they land in
+water.innerHTML = [0, 1, 2].map(j => `<span class="ripple" style="--j:${j}"></span>`).join('') +
+  Array.from({ length: 8 }, (_, k) => `<span class="jet" style="--k:${k}">${[0, 1, 2].map(j => `<i style="--j:${j}"></i>`).join('')}<b></b></span>`).join('');
+if (calm) garden.classList.add('is-seen');
+else {
+  new IntersectionObserver(([e]) => { garden.classList.toggle('is-live', e.isIntersecting); if (e.isIntersecting) garden.classList.add('is-seen'); }, { threshold: 0.15 }).observe(garden);
+  let wet = 0;
+  const plop = e => {                                          // a finger or a pointer in the water leaves a ring where it touched
+    if (e.timeStamp - wet < 110) return;
+    wet = e.timeStamp;
+    const r = water.getBoundingClientRect(), drop = document.createElement('span');
+    drop.className = 'plop';
+    drop.style.left = `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`;
+    drop.style.top = `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`;
+    drop.addEventListener('animationend', done => { if (done.pseudoElement) drop.remove(); });   // its second ring ends last
+    water.append(drop);
+  };
+  pool.addEventListener('pointerdown', plop);
+  pool.addEventListener('pointermove', plop);
+}
+
 /* ---------- 5. the shelf ---------- */
 $('.shelf__rows').innerHTML = ALL.map(c => `<li><button type="button" class="roll${c.round ? ' roll--round' : ''}" data-open="${c.id}"
     style="--face:url(img/c/${c.id}.webp);--back:url(img/c/${c.id}-b.webp);--ratio:${c.round ? 1 : c.ratio || 1.5}">
@@ -474,6 +502,21 @@ verBtn.addEventListener('click', () => notesEl.showModal());
 notesEl.addEventListener('click', e => { if (e.target === notesEl || e.target.closest('.notes__close')) notesEl.close(); });
 
 $$('[data-wa="hello"]').forEach(a => { a.href = wa(SAY.hello); });
+
+/* ---------- the arcades: a row of arches leads into a section and rises when it comes into view ---------- */
+const arcades = $$('.arcade');
+function archRows() {                                          // as many arches as stand comfortably across the page
+  arcades.forEach(row => {
+    const n = Math.max(3, Math.round(row.clientWidth / (row.clientHeight * 0.66)));
+    if (row.childElementCount !== n) row.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+  });
+}
+archRows();
+addEventListener('resize', archRows);
+if (!calm) {
+  const rise = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-up'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  arcades.forEach(row => rise.observe(row));
+}
 
 /* ---------- one scroll loop drives every scene ---------- */
 const bar = $('.bar'), sections = $$('main > section');

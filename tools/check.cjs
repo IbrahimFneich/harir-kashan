@@ -31,6 +31,13 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('hero shows the shop name', (await page.textContent('.hero__ar')).includes('حرير كاشان'));
     ok('the first roll is already let out', await page.evaluate(() => getComputedStyle(document.querySelector('.roller .s .s')).transform !== 'none'));
     ok('the name runs the width of the page', await page.evaluate(() => document.querySelector('.hero__ar').getBoundingClientRect().width > innerWidth * 0.75));
+    // the Persian arch on the first screen
+    ok('the page opens through an arch-shaped doorway that never takes a click', await page.evaluate(() => { const door = document.querySelector('.door');
+      return getComputedStyle(door).pointerEvents === 'none' && /svg/.test(getComputedStyle(door.firstElementChild).webkitMaskImage || getComputedStyle(door.firstElementChild).maskImage); }));
+    await page.waitForTimeout(900);
+    ok('and the doorway is out of the way once it has opened', await page.evaluate(() => getComputedStyle(document.querySelector('.door')).visibility === 'hidden'));
+    ok('an arch stands on the first screen, around the first carpet', await page.evaluate(() => { const a = document.querySelector('.hero__arch').getBoundingClientRect(), r = document.querySelector('.pile .roller').getBoundingClientRect();
+      return a.left < r.left && a.right > r.right && a.top < r.top && a.top > 40 && a.left >= 0 && a.right <= innerWidth && document.querySelector('.hero__arch path').getBoundingClientRect().height > 100; }));
     await toPile(page, 0.45); await page.waitForTimeout(400);
     ok('the first carpet is named by mid-unroll', await page.evaluate(() => +document.querySelector('.tag').style.opacity > 0.9 && document.querySelector('.title__en').textContent === 'The Hunt, in navy'));
     const faintest = await page.evaluate(async () => {         // ink against ground, sampled through every change of carpet
@@ -73,6 +80,30 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('picking burgundy rolls the burgundy one in', (await page.getAttribute('.disc img', 'src')).includes('round-burgundy'));
     ok('and the section takes its colour', await page.evaluate(() => document.querySelector('#rounds').style.getPropertyValue('--ground') === '#5b0f18'));
 
+    // the courtyard and its arches
+    await page.evaluate(() => document.querySelector('#court').scrollIntoView()); await page.waitForTimeout(2700);
+    ok('the courtyard lies between the light and the shelf', await page.evaluate(() => { const ids = [...document.querySelectorAll('main > section')].map(s => s.id);
+      return ids.indexOf('court') === ids.indexOf('light') + 1 && ids.indexOf('shelf') === ids.indexOf('court') + 1; }));
+    ok('a row of arches leads into it, and has risen', await page.evaluate(() => { const row = document.querySelector('#court .arcade'), arches = [...row.children];
+      return row.classList.contains('is-up') && arches.length >= 3 && arches.every(a => getComputedStyle(a).scale === '1' && a.getBoundingClientRect().height > 60 && a.getBoundingClientRect().width > 40); }));
+    ok('the arches further down wait until they are reached', await page.evaluate(() => !document.querySelector('#visit .arcade').classList.contains('is-up') && getComputedStyle(document.querySelector('#visit .arcade i')).scale === '1 0'));
+    await page.evaluate(() => document.querySelector('.court__garden').scrollIntoView({ block: 'center' })); await page.waitForTimeout(1700);
+    ok('the fountain plays while the garden is on screen: eight jets over a star-shaped pool, water running in four channels', await page.evaluate(() => { const g = document.querySelector('.court__garden'), drop = g.querySelector('.jet i');
+      return g.classList.contains('is-live') && g.querySelectorAll('.jet').length === 8 && g.querySelectorAll('.rill').length === 4 && getComputedStyle(drop).animationName === 'spray' && getComputedStyle(drop).animationPlayState === 'running'
+        && getComputedStyle(g.querySelector('.rill')).animationName === 'rill-flow' && getComputedStyle(g.querySelector('.pool__water')).clipPath.startsWith('polygon'); }));
+    ok('four carpets lie beside the pool, inside the garden and clear of the water', await page.evaluate(() => { const g = document.querySelector('.court__garden').getBoundingClientRect(), pool = document.querySelector('.pool').getBoundingClientRect();
+      const lying = [...document.querySelectorAll('.rest')].map(r => r.getBoundingClientRect());
+      return lying.length === 4 && lying.every(r => r.width > 60 && r.left >= g.left && r.right <= g.right && r.top >= g.top && r.bottom <= g.bottom && (r.right < pool.left + pool.width * 0.15 || r.left > pool.right - pool.width * 0.15)); }));
+    const pond = await page.evaluate(() => document.querySelector('.pool').getBoundingClientRect().toJSON());
+    await page.mouse.move(pond.left + pond.width * 0.4, pond.top + pond.height * 0.45); await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(150);
+    ok('touching the water leaves a ring where it was touched', await page.evaluate(() => { const ring = document.querySelector('.plop'); return !!ring && Math.abs(parseFloat(ring.style.left) - 38.9) < 4 && Math.abs(parseFloat(ring.style.top) - 44.5) < 4; }));
+    await page.waitForTimeout(1400);
+    ok('and the ring clears itself', (await page.$$('.plop')).length === 0);
+    await page.click('.rest[data-open="red-panels"]'); await page.waitForTimeout(1300);
+    ok('a carpet beside the pool opens like any other', await page.evaluate(() => document.querySelector('#view').open && document.querySelector('#view-name').textContent === 'Garden panels, in red'));
+    await page.click('.view__close'); await page.waitForTimeout(300);
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500);
+    ok('the water rests when the garden is off screen', await page.evaluate(() => getComputedStyle(document.querySelector('.jet i')).animationPlayState === 'paused'));
     // the shelf
     await page.evaluate(() => document.querySelector('#shelf').scrollIntoView()); await page.waitForTimeout(1500);
     ok('nineteen carpets on the shelf', (await page.$$('.roll')).length === 19);
@@ -151,6 +182,8 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
 
   await visit(browser, { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, async page => {
     ok('on a phone the name fills the width too', await page.evaluate(() => document.querySelector('.hero__ar').getBoundingClientRect().width > innerWidth * 0.75));
+    ok('on a phone too an arch stands around the first carpet', await page.evaluate(() => { const a = document.querySelector('.hero__arch').getBoundingClientRect(), r = document.querySelector('.pile .roller').getBoundingClientRect();
+      return a.left < r.left && a.right > r.right && a.top < r.top && a.top > 40 && a.left >= 0 && a.right <= innerWidth && document.querySelector('.hero__arch path').getBoundingClientRect().height > 100; }));
     await toPile(page, 0.7); await page.waitForTimeout(400);
     const [tag, cloth] = await page.evaluate(() => ['.tag', '.roller'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
     ok('on a phone the tag sits under the carpet and its fringe, not on them', tag.top >= cloth.bottom + 8, { tagTop: tag.top, carpetBottom: cloth.bottom });
@@ -178,6 +211,14 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
       const seen = links.map(a => a.getBoundingClientRect()), others = [...document.querySelectorAll('.bar .lang, .bar .list-open:not([hidden])')].map(e => e.getBoundingClientRect());
       return links.length === 3 && seen.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.top >= mark.bottom - 4 && r.bottom < 100)
         && seen.every((r, i) => i === 0 || Math.abs(r.top - seen[0].top) < 2) && others.every(r => r.width > 20 && r.left >= 0 && r.right <= innerWidth && r.bottom <= seen[0].top + 4); }));
+    await page.evaluate(() => document.querySelector('.court__garden').scrollIntoView({ block: 'center' })); await page.waitForTimeout(1700);
+    ok('on a phone the garden fits the screen and the fountain plays', await page.evaluate(() => { const g = document.querySelector('.court__garden'), r = g.getBoundingClientRect();
+      return r.left >= 0 && r.right <= innerWidth && r.width > 280 && Math.abs(r.width - r.height) < 2 && g.classList.contains('is-live') && getComputedStyle(g.querySelector('.jet i')).animationPlayState === 'running'; }));
+    const pond = await page.evaluate(() => document.querySelector('.pool').getBoundingClientRect().toJSON());
+    await page.touchscreen.tap(pond.left + pond.width * 0.4, pond.top + pond.height * 0.55); await page.waitForTimeout(200);
+    ok('a finger in the water leaves a ring', (await page.$$('.plop')).length >= 1);
+    ok('on a phone each row of arches fills the width with whole arches', await page.evaluate(() => [...document.querySelectorAll('.arcade')].length === 3 && [...document.querySelectorAll('.arcade')].every(row => {
+      const arches = [...row.children]; return arches.length >= 3 && arches[0].getBoundingClientRect().left < 1 && arches[arches.length - 1].getBoundingClientRect().right > innerWidth - 1 && arches.every(a => a.offsetHeight > a.offsetWidth); })));   // laid-out size: an arch that has not risen yet is still measured
     await page.evaluate(() => localStorage.removeItem('hk-picks'));
   });
 
@@ -185,6 +226,9 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('with motion off the carpets lie in a plain list', await page.evaluate(() => document.documentElement.classList.contains('calm') && document.querySelector('.pile__list').offsetHeight > 2000));
     ok('all seven are there, each with its price line', (await page.$$('.pile__list .price')).length === 7);
     ok('nothing is pinned or tilted', await page.evaluate(() => getComputedStyle(document.querySelector('.pile__stage')).position === 'static' && getComputedStyle(document.querySelector('.disc')).transform === 'none'));
+    ok('with motion off there is no doorway, the arches stand and the water is a still picture', await page.evaluate(() => { const drop = document.querySelector('.jet i');
+      return getComputedStyle(document.querySelector('.door')).display === 'none' && document.querySelectorAll('.arcade i').length >= 9 && [...document.querySelectorAll('.arcade i')].every(a => getComputedStyle(a).scale === '1')
+        && getComputedStyle(drop).animationName === 'none' && +getComputedStyle(drop).opacity > 0.5 && getComputedStyle(document.querySelector('.rill')).animationName === 'none' && getComputedStyle(document.querySelector('.rest')).opacity === '1'; }));
   });
 
   // ---------- the Arabic edition ----------
@@ -192,6 +236,8 @@ const toPile = (page, step) => page.evaluate(s => { const p = document.querySele
     ok('Arabic reads right to left', await page.evaluate(() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl'));
     ok('the address is clean again, so the choice can be changed', await page.evaluate(() => !location.search));
     ok('the fixed lines are in Arabic', (await page.textContent('.rounds__text h2')) === 'رحلة الصيد، مدوّرة. أيّ واحدة؟' && (await page.textContent('.hero__say')).includes('بير حسن'));
+    ok('the courtyard is in Arabic, and so are the names of the carpets in it', (await page.textContent('.court__text h2')) === 'الفناء، كما يُرى من الأعلى' && (await page.textContent('.court__text h2 + p')).includes('حديقة فين')
+      && (await page.getAttribute('.rest', 'aria-label')) === 'خانات الحديقة، أحمر');
     ok('reading text is not set in the display face', await page.evaluate(() => getComputedStyle(document.querySelector('.hero__say')).fontFamily.includes('Markazi')));
     await toPile(page, 0.7); await page.waitForTimeout(400);
     ok('a carpet has its Arabic name and its price line', (await page.textContent('.title__ar')) === 'رحلة صيد، كحلي' && (await page.textContent('.tag .price b')) === 'اسألوا عن السعر');

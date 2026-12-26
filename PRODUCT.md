@@ -62,6 +62,7 @@ The shop sells by showing: in every video someone unrolls, flips or lifts a carp
 2. A price is a fact with a date, or it is a question to the shop.
 3. Every path ends in one message to the shop.
 4. Move the way the shop moves a carpet: unroll, flip, lift, turn to the light.
+5. The house around the carpets is Persian: pointed arches at its thresholds and a courtyard with a pool (added in 1.0.3, at the owner's request). It dresses the page; it never stands between a visitor and a carpet.
 
 ## Accessibility & Inclusion
 

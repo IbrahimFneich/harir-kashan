@@ -64,16 +64,17 @@ Not on the page because it was not found in those posts: opening hours, a map pi
   To add one: pick a frame where a quarter of the carpet lies flat and clear, read its corners off a grid, add a `sym` or `quarter` line, and look at the result before keeping it.
 - `tools/media.py <folder>`: rebuilds the room photos and the loops; it needs the shop's reels downloaded again (their links are in `data.js`).
 - `tools/floor.py`, `tools/floor_drop.txt`, `floor.js`, `img/f`: the big catalogue (see above).
-- `tools/check.cjs`: walks the site in a hidden browser in both languages, 94 checks (one of them fails on any emoji or dialect word). Run it with Node 20 while the server above is running.
+- `tools/check.cjs`: walks the site in a hidden browser in both languages, 112 checks (one of them fails on any emoji or dialect word). Run it with Node 20 while the server above is running.
 - `tools/shots.cjs`: screenshots at chosen scroll points (`QUERY='?lang=ar'` in front of the command for Arabic). `tools/filmstrip.cjs` + `tools/strip.py`: the whole page, one screen at a time, on one sheet.
 - `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the brief and the design record.
 
 ## Versions and release notes
 
-- The foot of the page shows the version ("Version 1.0.2 · What is new"). It opens a sheet with this version's note in full and every earlier one folded.
+- The foot of the page shows the version ("Version 1.0.3 · What is new"). It opens a sheet with this version's note in full and every earlier one folded.
 - `VER` and `NOTES` in `data.js` hold them. **Every change that goes live raises `VER` by one and puts its note on top of `NOTES`, in English and Arabic,** in the same pull request. A note says what a visitor can now do or see, in plain words, with no names in it.
 - `tools/check.cjs` fails when the newest note is not for `VER`, when a version is skipped, or when a note is missing a language.
 - Version 1.0.2 took out the rack of twelve posted prices, at the owner's request. A price the shop posted still shows on catalogue stills and in the size guide. The rack and its twelve pictures are in the git history before 1.0.2.
+- Version 1.0.3 added the Persian arch (the doorway the page opens through, the arch on the first screen, three rows of arches) and the courtyard with its fountain, at the owner's request: "since it's persian style, add some persian arch and persian fountain". The courtyard's two sentences about garden carpets and the Fin Garden in Kashan are general knowledge, not something the shop posted.
 
 ## Credits
 
@@ -95,4 +96,9 @@ Not on the page because it was not found in those posts: opening hours, a map pi
 
 4. **The throw.** A catalogue still lands a little crooked and settles straight.
 
-With "reduce motion" on, all of them are off and the same content lies in plain lists.
+The house around the carpets moves too. These two are drawn in `style.css`; `app.js` only starts and stops them.
+
+5. **The arch that rises.** One four-centred Persian arch in three places. The page opens seen through it (`.door`: a wall with the arch cut out, which grows until the opening is wider than the screen). It stays on the first screen where the first carpet unrolls (`.hero__arch`). Rows of it (`.arcade`) lead into the courtyard, the shelf and Visit, each arch rising from its feet as the row comes into view.
+6. **The fountain.** The courtyard (`#court`) is a garden drawn from above: a star-shaped pool, eight jets whose drops swell as they rise toward the eye, rings where they land, four channels with glints drifting outward. A pointer or a finger in the pool leaves a ring. It runs only while the garden is on screen.
+
+With "reduce motion" on, all of them are off and the same content lies in plain lists: no doorway, the arches standing, the fountain a still picture.
