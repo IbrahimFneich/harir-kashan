@@ -36,7 +36,7 @@ The shop sells by showing: in every video someone unrolls, flips or lifts a carp
 ## Capabilities and Constraints
 
 - No cart and no payment: every action ends in a WhatsApp message that names the carpet. **(inferred default)** A visitor can collect several carpets in a pick list and send them in one message.
-- Three depths of catalogue: 15 photographed carpets that unroll, a large set of stills cut from the shop's own videos (colour and price filters), and the posted prices on the rack. A size guide draws the sizes the shop named to scale.
+- Two depths of catalogue: 19 carpets that unroll, and a large set of stills cut from the shop's own videos (colour and price filters). A size guide draws the sizes the shop named to scale. The rack of twelve posted prices was removed in version 1.0.2 (26 December 2026) at the owner's request: he disliked the section.
 - Prices are shown only where the shop itself posted them, with the date; every other carpet says "Ask the price". No price is invented.
 - Two languages, English and Arabic, each complete; Arabic is laid out right to left. First visit follows the device language **(inferred default)**, then the visitor's last choice.
 - Arabic on the site is standard Arabic, with no dialect and no emoji (Ibrahim, 2026-12-24: "i don't want these kind of words and emojies, make the phrases in arabic (not lebanese)"). The shop's captions are not shown as typed; what a post announced is said plainly.
@@ -53,7 +53,7 @@ The shop sells by showing: in every video someone unrolls, flips or lifts a carp
 
 - `source/instagram/` : 22 carpet photos from four Instagram posts and 12 reel covers, as downloaded. `img/c/` holds the 15 carpets flattened from them, and 4 more rebuilt from single reel frames (`reel-*.jpg` in the same folder; the page says so on each).
 - `video/` : six face-free loops cut from the shop's public reels; four of them play beside the opened carpet they show.
-- `data.js`, list `POSTED` : twelve prices the shop posted in TikTok captions, each with its date, caption and video. `source/tiktok-captions.json` holds all 611 captions.
+- The twelve prices the shop posted in TikTok captions are no longer listed in `data.js` (the rack that showed them was removed in version 1.0.2; they are in the git history). `source/tiktok-captions.json` holds all 611 captions.
 - Absent, not to be fabricated: per-carpet prices for the Instagram photos, knot counts, origins of single pieces, reviews, opening hours.
 
 ## Product Principles

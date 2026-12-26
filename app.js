@@ -1,6 +1,6 @@
 'use strict';
-/* Harir Kashan. Four motions, each one something the shop does with a carpet:
-   the unroll (Roller), the rack turn (leaves), the roll-in (rounds), the turn to the light (sheen). */
+/* Harir Kashan. Each motion is something the shop does with a carpet:
+   the unroll (Roller), the roll-in (rounds), the turn to the light (sheen), the throw (stills). */
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -54,7 +54,6 @@ const SAY = {
     return `${n + 1}. ${c.round ? AR.roundName(c) : arName(c)} (${c.ref})`;
   }).join('\n') + '\nما المتوفر منها، وكم أسعارها؟',
   size: z => `مرحباً حرير كاشان، أبحث عن سجادة ${z.round ? `مدوّرة قطرها ${z.w} سم` : `بقياس ${z.w} × ${z.h} سم`}. ما المتوفر لديكم وكم السعر؟`,
-  posted: p => `مرحباً حرير كاشان، رأيت على موقعكم: ${AR.terms[p.what] || p.what} بـ ${p.amount}$ (${dateIn(p.posted, AR)}). هل ما زال العرض قائماً؟`,
 };
 const money = n => `<b dir="ltr">${W.money(n)}</b>`;          // a number with its $ never turns around inside Arabic
 const priceLine = (c, link) => {
@@ -218,50 +217,6 @@ function renderPile(p) {
   countEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(PILE.length).padStart(2, '0')}`;
   hintEl.style.opacity = p > 0.05 ? 0 : 1;
 }
-
-/* ---------- 2. the rack ---------- */
-const rackEl = $('#prices'), leavesEl = $('.leaves'), whereEl = $('.rack__where');
-// inside an Arabic line a bare "120$" would be drawn with the $ on the wrong side of the number, so it is held left to right
-const caption = p => `<p class="leaf__say">${p.say[lang].replace(/\d+\$/g, price => `<bdi dir="ltr">${price}</bdi>`)}</p>
-      <p>${W.fromCaption(day(p.posted))}</p>`;
-// the left page always says, in plain words, what the shop announced for the price on the right; the first price needs a cover leaf for that
-leavesEl.insertAdjacentHTML('beforeend', `<li class="leaf leaf--cover"><div class="leaf__back">${caption(POSTED[0])}</div></li>`);
-POSTED.forEach((p, j) => {
-  leavesEl.insertAdjacentHTML('beforeend', `<li class="leaf">
-    <div class="leaf__front">
-      <img src="img/p/${p.img}.webp" alt="${W.frameAlt(tr(p.what))}" loading="lazy" width="720" height="1120">
-      <div class="leaf__label">
-        <p class="price">${money(p.amount)}${p.per ? `<i>${tr(p.per)}</i>` : ''}<span>${tr(p.what)} · ${tr(p.size)}</span></p>
-        <p class="leaf__date">${W.posted(day(p.posted))} · <a href="${p.url}" target="_blank" rel="noopener">${W.watch}</a> · <a href="${wa(SAY.posted(p))}">${W.stands}</a></p>
-      </div>
-    </div>
-    <div class="leaf__back">${POSTED[j + 1] ? caption(POSTED[j + 1]) : ''}</div>
-  </li>`);
-});
-const leaves = $$('.leaf', leavesEl);
-rackEl.style.setProperty('--steps', POSTED.length);
-
-function renderRack(q) {
-  leaves.forEach((leaf, n) => {
-    const d = n - 1 - q;                                       // 0 = facing you, below 0 = already turned (leaf 0 is the cover)
-    let turn, push = 0, lift;
-    // Every leaf hangs from the same hinge line, and leaves that share an edge get sorted wrongly there
-    // (a strip of the next picture showed through the turning leaf). So each one sits a little proud of the next.
-    if (d <= -1) { turn = -171 - Math.min(5, -d - 1) * 1.5; lift = Math.max(0, 3 + d + 1); }   // the last one turned lies on top
-    else if (d < 0) { turn = -171 * smooth(-d); lift = 4; }
-    else { turn = 0; push = Math.min(d, 7); lift = 4 * (1 - Math.min(d, 1)); }
-    leaf.style.transform = `translate3d(${(way * push * 7).toFixed(1)}px,0,${(lift - push * 12).toFixed(1)}px) rotateY(${(way * turn).toFixed(2)}deg)`;   // in Arabic the hinge is on the right
-    leaf.style.visibility = d > 6.5 || d < -4.5 ? 'hidden' : '';
-    leaf.inert = Math.abs(d) > 0.5;
-  });
-  whereEl.textContent = W.nOf(Math.round(q) + 1, POSTED.length);
-}
-$$('[data-turn]').forEach(btn => btn.addEventListener('click', () => {
-  if (calm) return leavesEl.scrollBy({ left: way * +btn.dataset.turn * leaves[1].offsetWidth, behavior: 'auto' });
-  const span = rackEl.offsetHeight - innerHeight, q = clamp(-rackEl.getBoundingClientRect().top / span) * (POSTED.length - 1);
-  const to = clamp(Math.round(q) + +btn.dataset.turn, 0, POSTED.length - 1);
-  scrollTo({ top: scrollY + rackEl.getBoundingClientRect().top + to / (POSTED.length - 1) * span, behavior: 'smooth' });
-}));
 
 /* ---------- sizes: the sizes the shop named, drawn to scale beside a sofa ---------- */
 const sizeCarpet = $('.sizes__carpet');
@@ -505,6 +460,19 @@ listEl.addEventListener('click', e => {
 showPicks();
 
 /* ---------- WhatsApp links that only say hello ---------- */
+/* ---------- what is new: the version at the foot of the page opens every version's note ---------- */
+const notesEl = $('#notes'), verBtn = $('.ver');
+verBtn.textContent = `${W.version(VER)} · ${W.whatsNew}`;
+$('#notes-name').textContent = W.whatsNew;
+$('.notes__close').textContent = W.close;
+// this version in full, the earlier ones folded
+$('.notes__body').innerHTML = NOTES.map(([version, date, lines], n) => {
+  const head = `${W.version(`<bdi dir="ltr">${version}</bdi>`)} · ${day(date)}`, list = `<ul>${lines[lang].map(line => `<li>${line}</li>`).join('')}</ul>`;
+  return n ? `<details><summary>${head}</summary>${list}</details>` : `<h3>${head}</h3>${list}`;
+}).join('');
+verBtn.addEventListener('click', () => notesEl.showModal());
+notesEl.addEventListener('click', e => { if (e.target === notesEl || e.target.closest('.notes__close')) notesEl.close(); });
+
 $$('[data-wa="hello"]').forEach(a => { a.href = wa(SAY.hello); });
 
 /* ---------- one scroll loop drives every scene ---------- */
@@ -514,8 +482,6 @@ function frame() {
   if (!calm) {
     const pr = pileEl.getBoundingClientRect();
     if (pr.bottom > 0) renderPile(clamp(-pr.top / (pr.height - vh)) * (PILE.length - 0.001));
-    const rr = rackEl.getBoundingClientRect();
-    if (rr.top < vh && rr.bottom > 0) renderRack(clamp(-rr.top / (rr.height - vh)) * (POSTED.length - 1));
     const dr = disc.getBoundingClientRect();
     disc.style.setProperty('--spin', `${(clamp((dr.top + dr.height / 2 - vh / 2) / vh, -1, 1) * 55).toFixed(1)}deg`);
   }
@@ -533,7 +499,6 @@ const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => 
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
 dye(document.documentElement, BASE, BASE);
-if (calm) { leaves.forEach(l => { l.inert = false; }); whereEl.textContent = W.posts(POSTED.length); }
 frame();
 if (!calm) {
   const began = performance.now();

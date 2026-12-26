@@ -74,7 +74,12 @@ h2 + p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
 .lang { all: unset; cursor: pointer; flex: none; font: 400 1.05rem/1 var(--display); padding: .45rem .7rem .3rem; border: 1px solid currentColor; }   /* names the other language, in that language */
 .lang:hover { background: var(--bar-ink, var(--ink)); color: var(--bar-ground, var(--ground)); }
 .lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 479px) { .bar nav a[href="#rounds"], .bar nav a[href="#shelf"] { display: none; } }   /* a phone keeps the two that matter and the switch */
+@media (max-width: 479px) {   /* a phone gives the sections a row of their own, so every one of them stays in reach */
+  .bar { flex-wrap: wrap; row-gap: 0; padding-bottom: .15rem; }
+  .mark { margin-inline-end: auto; }
+  .bar nav { order: 9; flex: 0 0 100%; margin: 0; gap: 1.6rem; font-size: 1.08rem; }
+  .bar nav a { padding: .2rem 0 .4rem; }
+}
 .bar .rug { --ink: var(--bar-ink); --ground: var(--bar-ground); display: none; }
 @media (min-width: 720px) { .bar .rug { display: inline-block; } }
 
@@ -124,6 +129,7 @@ h2 + p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
 .tag .price b { font-size: 2.3rem; }
 .tag__do { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
 .pile__count { position: absolute; inset-inline-end: var(--pad); top: 4.3rem; font: 400 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; }
+@media (max-width: 479px) { .pile__count { top: 5.3rem; } }   /* below the phone bar's second row */
 .pile__hint { position: absolute; left: 0; right: 0; bottom: 3.4svh; text-align: center; font-size: 1.05rem; transition: opacity .6s var(--out); }
 .pile__list { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); list-style: none; }
 
@@ -145,42 +151,6 @@ h2 + p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
   .cloth, .roller { width: min(52vw, calc(78svh / var(--ratio, 1.5))); }
   .tag { inset-inline: auto calc(var(--pad) + .9rem); bottom: auto; top: 50%; translate: 0 -50%; width: min(var(--side), 23rem); }
   .pile__hint { bottom: 1.2svh; }
-}
-
-/* ---- 2. the rack ---- */
-.rack { height: calc(var(--steps, 12) * 62svh + 100svh); background: var(--ground); color: var(--ink); }
-.rack__stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; grid-template-rows: auto 1fr auto; gap: .6rem;
-  padding: 4.2rem var(--pad) 1.1rem; perspective: 1700px; --leaf: min(70vw, calc((100svh - 19.5rem) / 1.74)); }
-.rack__head h2 { font-size: clamp(1.9rem, 1.2rem + 3.2vw, 3.4rem); }
-.rack__head p { font-size: .98em; line-height: 1.3; margin-top: .5rem; }
-.rack__where { font: 400 1.05rem/1 var(--display); color: var(--accent); margin-top: .5rem; }
-.leaves { position: relative; list-style: none; margin: 0; padding: 0; justify-self: center; align-self: center;
-  width: var(--leaf); height: calc(var(--leaf) * 1.74); transform-style: preserve-3d; }
-.leaves::before { content: ""; position: absolute; left: -9%; right: -9%; top: -15px; height: 5px; border-radius: 3px; background: var(--ink); transform: translateZ(-2px); }   /* the rail */
-.leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
-html[dir="rtl"] .leaf { transform-origin: 100% 50%; }   /* an Arabic book is bound on the right */
-.leaf__front, .leaf__back { position: absolute; inset: 0; backface-visibility: hidden; }
-/* No shadow on a leaf itself: a shadow widens the leaf's drawn area past the hinge, and the browser then sorts a
-   strip of the turning leaf behind the next one. The stack gets one shadow on the floor instead. */
-.leaf__front { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--ink); color: var(--ground); }
-.leaves::after { content: ""; position: absolute; inset-inline: 2% -8%; bottom: -20px; height: 30px; background: radial-gradient(closest-side, rgb(0 0 0 / .42), transparent); transform: translateZ(-140px); }
-.leaf__front img { width: 100%; height: 100%; object-fit: cover; }
-.leaf__label { padding: .6rem .85rem .75rem; --accent: var(--ground); }
-.leaf__label .price { grid-template-columns: auto 1fr; align-items: baseline; column-gap: .1rem; }
-.leaf__label .price b { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
-.leaf__label .price span { grid-column: 1 / -1; }
-.leaf__date { font-size: .86em; line-height: 1.3; margin-top: .3rem; }
-.leaf__back { transform: rotateY(180deg); display: grid; place-content: center; gap: 1rem; padding: 1.4rem; text-align: center; color: #2a1610;
-  background: repeating-linear-gradient(0deg, rgb(120 90 50 / .1) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(120 90 50 / .1) 0 1px, transparent 1px 3px), #dccfae; }
-.leaf__say { font: 400 clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem)/1.3 var(--display); }
-.rack__turn { display: flex; justify-content: center; gap: 1.4rem; padding-bottom: .4rem; }
-@media (max-width: 899px) { .leaf__back > * { display: none; } }   /* on a phone the turned leaf is mostly off the screen */
-@media (min-width: 900px) {
-  .rack__stage { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); grid-template-rows: 1fr auto; --leaf: min(27vw, calc((100svh - 13rem) / 1.74)); }
-  .rack__head { align-self: start; max-width: 23rem; position: relative; z-index: 2; }
-  .leaves { grid-column: 2; grid-row: 1; justify-self: start; }
-  .leaves::before { inset-inline-start: -109%; }   /* the rail runs over both pages */
-  .rack__turn { grid-column: 1 / -1; }
 }
 
 /* ---- sizes: a tiled floor drawn to scale (the room is 5.2 m across) ---- */
@@ -296,6 +266,15 @@ html[dir="rtl"] .leaf { transform-origin: 100% 50%; }   /* an Arabic book is bou
 .end .fringe { position: static; height: 46px; opacity: 1; margin-bottom: 2rem;
   background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px); -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
 .end p { max-width: 40em; }
+.ver { margin-top: 1.2rem; }
+
+/* ---- what is new: the version at the foot of the page opens every version's note, in the pick list's sheet ---- */
+.notes__body { display: grid; gap: 1.1rem; width: 100%; }
+.notes__body h3 { font: 400 1.55rem/1.1 var(--display); }
+.notes__body ul { list-style: disc; margin: .6rem 0 0; padding-inline-start: 1.2em; display: grid; gap: .5rem; max-width: 34em; }
+.notes__body details { border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent); padding-top: .9rem; }
+.notes__body summary { cursor: pointer; font: 400 1.15rem/1.2 var(--display); }
+.notes__body summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ---- a carpet, opened ---- */
 .view { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); overflow: auto; }
@@ -330,7 +309,6 @@ html[dir="rtl"] .leaf { transform-origin: 100% 50%; }   /* an Arabic book is bou
 /* ---- the pick list ---- */
 .list-open { all: unset; cursor: pointer; flex: none; font: 400 1.05rem/1 var(--display); padding: .5rem .75rem .33rem; background: var(--bar-ink, var(--ink)); color: var(--bar-ground, var(--ground)); }
 .list-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 479px) { .bar:has(.list-open:not([hidden])) nav { visibility: hidden; } }   /* on a phone the list takes the shortcuts' place */
 .list { --ground: #4d0d19; --ink: #f3dfb4; --accent: #e9b54a; width: min(100vw, 30rem); max-width: none; height: 100dvh; max-height: none; margin: 0; margin-inline-start: auto;
   padding: 4.4rem var(--pad) 2rem; border: 0; background: var(--ground); color: var(--ink); overflow: auto; }
 .list::backdrop { background: rgb(20 16 15 / .62); }
@@ -350,14 +328,14 @@ html[dir="rtl"] .leaf { transform-origin: 100% 50%; }   /* an Arabic book is bou
 html[dir="rtl"] .turn svg { scale: -1 1; }
 html[lang="ar"] body { line-height: 1.6; }
 html[lang="ar"] h2 { line-height: 1.25; }
-html[lang="ar"] :is(.rack__head p, .price span, .leaf__date) { line-height: 1.5; }
+html[lang="ar"] .price span { line-height: 1.5; }
 html[lang="ar"] :is(.tag__name, .roll__name, .title__ar) { line-height: 1.3; }
 .view__ar:empty { display: none; }
 .nb { white-space: nowrap; }   /* a short English name inside an Arabic line must not break in two */
 
 /* ---- motion off: the same carpets, lying still ---- */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
-.calm .pile, .calm .rack { height: auto; }
+.calm .pile { height: auto; }
 .calm .pile__stage { position: static; height: auto; padding: 6rem 0 2rem; }
 .calm .hero { position: static; opacity: 1 !important; padding: 0 var(--pad); }
 .calm .floor, .calm .tag, .calm .pile__count, .calm .pile__hint { display: none; }
@@ -365,9 +343,4 @@ html[lang="ar"] :is(.tag__name, .roll__name, .title__ar) { line-height: 1.3; }
 .calm .pile__list li { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 20rem); }
 .calm .pile__list h3 { font: 400 1.8rem/1.05 var(--display); }
 .calm .pile__list li > div { display: grid; gap: .6rem; justify-items: start; }
-.calm .rack__stage { position: static; height: auto; perspective: none; display: block; padding-bottom: 4rem; }
-.calm .leaves { display: flex; gap: 1.2rem; width: auto; height: auto; overflow-x: auto; margin-top: 2rem; padding-bottom: 1rem; scroll-snap-type: x proximity; }
-.calm .leaves::before, .calm .leaves::after, .calm .leaf__back, .calm .leaf--cover { display: none; }
-.calm .leaf { position: relative; flex: 0 0 min(72vw, 19rem); aspect-ratio: 1 / 1.74; transform: none !important; scroll-snap-align: center; }
-.calm .rack__turn { margin-top: 1rem; }
 @media (min-width: 720px) { .calm .pile__list li { grid-template-columns: minmax(0, 20rem) minmax(0, 28rem); align-items: end; gap: 2.5rem; } }

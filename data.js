@@ -66,23 +66,6 @@ const ROUNDS = [
   { id: 'round-ivory', ref: 'HK-15', name: 'ivory', ar: 'عاجي', ground: '#eadcc0', ink: '#3a2117', accent: '#99392a', room: 'room-round-ivory' },
 ];
 
-/* Prices the shop posted on TikTok, newest first. `say` is what the post announced, said plainly in each language:
-   no dialect, no emoji, no phone number. The captions as the shop typed them are in source/tiktok-captions.json. */
-const POSTED = [
-  { img: 'p-woolsilk-round-150', amount: 120, what: 'Wool and silk, round', size: '150 × 150 cm', posted: '2026-12-23', say: { en: 'A wool and silk carpet, 150 × 150 cm, for only $120.', ar: 'سجادة صوف وحرير، قياس 150 × 150، بـ 120$ فقط.' }, url: TT('7722567339736255764') },
-  { img: 'p-silk-round-100', amount: 70, what: 'Silk, round', size: '100 × 100 cm', posted: '2026-12-14', say: { en: 'A silk carpet, 100 × 100 cm, for $70.', ar: 'سجادة حرير، قياس 100 × 100، بـ 70$.' }, url: TT('7719255603440258324') },
-  { img: 'p-only-120', amount: 120, what: 'Every carpet in this video', size: 'size not stated', posted: '2026-12-11', say: { en: 'Only $120.', ar: 'بـ 120$ فقط.' }, url: TT('7718006813924347156') },
-  { img: 'p-woolsilk-metre', amount: 50, per: 'a metre', what: 'Wool and silk, large', size: 'priced by the metre, not the piece', posted: '2026-11-25', say: { en: 'Wool and silk, for people of fine taste. $50 a metre, not for the whole carpet.', ar: 'صوف وحرير لأصحاب الذوق الرفيع. المتر بـ 50$، وليس السجادة كاملة.' }, url: TT('7712173316336930100') },
-  { img: 'p-silk-100x150', amount: 120, what: 'Silk', size: '100 × 150 cm', posted: '2026-11-15', say: { en: 'Hurry before they are gone: silk, 1 × 1.5 m, for only $120.', ar: 'سارعوا قبل نفاد الكمية: حرير، قياس 1 × 1.5، بـ 120$ فقط.' }, url: TT('7708374473585478913') },
-  { img: 'p-wool-round', amount: 50, what: 'Wool', size: 'size not stated', posted: '2026-09-10', say: { en: 'A wool carpet for only $50.', ar: 'سجادة صوف بـ 50$ فقط.' }, url: TT('7683840425018264853') },
-  { img: 'p-silk-75', amount: 75, what: 'Silk', size: 'size not stated', posted: '2026-07-13', say: { en: 'The silk carpet for only $75.', ar: 'السجادة الحرير بـ 75$ فقط.' }, url: TT('7661988502225177876') },
-  { img: 'p-panel-75', amount: 75, what: 'Wall panel', size: 'size not stated', posted: '2026-02-10', say: { en: 'This wall panel for $75.', ar: 'هذه اللوحة الفنية بـ 75$.' }, url: TT('7605318388084198674') },
-  { img: 'p-silk-100x100', amount: 75, what: 'Silk', size: '100 × 100 cm', posted: '2026-02-09', say: { en: 'Silk, 1 × 1 m, for only $75.', ar: 'حرير، قياس 1 × 1، بـ 75$ فقط.' }, url: TT('7604970130317020424') },
-  { img: 'p-silk-110', amount: 110, what: 'Silk', size: 'size not stated', posted: '2026-02-05', say: { en: 'To everyone who copies us: carpets were made for us alone. The silk carpet for $110.', ar: 'لكل من يقلّدنا: السجاد خُلق لنا وحدنا. السجادة الحرير بـ 110$.' }, url: TT('7603486297608473876') },
-  { img: 'p-silk-55', amount: 55, what: 'Silk', size: 'size not stated', posted: '2026-01-27', say: { en: 'A silk carpet for $55.', ar: 'سجادة حرير بـ 55$.' }, url: TT('7600118692264955144') },
-  { img: 'p-ajami-2x3', amount: 270, what: 'Iranian Ajami wool', size: '2 × 3 m, by the sticker', posted: '2025-10-06', say: { en: 'Iranian Ajami wool carpets, 2 × 3 m, for $270.', ar: 'سجاد إيراني عجمي من الصوف، قياس 2 × 3، بـ 270$.' }, url: TT('7558022902155595016') },
-];
-
 /* Sizes the shop named in its posts (cm). A price is there only where a post gave one for that size. */
 const SIZES = [
   { w: 80, h: 120 },
@@ -118,6 +101,26 @@ const FAMILY = {
   light: { ground: '#eadcc0', ink: '#3a2117', accent: '#99392a' },
 };
 
+/* The version of the site, and what changed in each one, newest first: [version, date, { en: lines, ar: lines }].
+   Every change that goes live raises VER by one and puts its note on top, in both languages, written for the people
+   who use the site: what they can now do or see, in plain words, with no names in it. tools/check.cjs keeps the two in step. */
+const VER = '1.0.2';
+const NOTES = [
+  ['1.0.2', '2026-12-26', {
+    en: ['The section of posted prices is gone. A price the shop posted still shows on the catalogue pictures and in the size guide.',
+      'On a phone the bar shows every section: Rounds, All carpets, Visit.',
+      'New: this list of what changed, opened from the version number at the foot of the page.'],
+    ar: ['أُزيل قسم الأسعار المعلنة. السعر الذي أعلنه المحل ما زال يظهر على صور السجاد الأخرى وفي دليل القياسات.',
+      'على الهاتف يعرض الشريط كل الأقسام: المدوّرة، كل السجاد، زورونا.',
+      'جديد: هذه القائمة بما تغيّر، تُفتح من رقم الإصدار في أسفل الصفحة.'] }],
+  ['1.0.1', '2026-12-25', {
+    en: ['A link with a mistaken language in it no longer stops the page from opening.'],
+    ar: ['رابط فيه لغة خاطئة لم يعد يمنع الصفحة من أن تُفتح.'] }],
+  ['1.0.0', '2026-12-24', {
+    en: ['The first version: carpets that unroll as you scroll, the prices the shop posted, a shelf of 19 carpets, 119 more with colour and price filters, a size guide, and a pick list sent to the shop on WhatsApp. In English and Arabic.'],
+    ar: ['الإصدار الأول: سجاد ينفرد مع تمرير الصفحة، الأسعار التي أعلنها المحل، رفّ عليه 19 سجادة، 119 سجادة أخرى مع فرز باللون والسعر، دليل للقياسات، وقائمة اختيار تُرسل إلى المحل على واتساب. بالعربية والإنجليزية.'] }],
+];
+
 /* ---------- the two languages ----------
    `en` and `ar` hold every phrase the script builds. The fixed lines of index.html are written there in English;
    when Arabic is on, `page` (selector -> text) and `labels` (selector, attribute, text) replace them, `carpets`
@@ -132,10 +135,6 @@ const WORDS = {
     likeIt: (where, date) => `not posted; one like it is in ${where}, ${date}`,
     postedIn: (date, where) => `posted ${date}, in ${where}`,
     askAbout: 'Ask about this one', closer: 'See it closer',
-    posted: date => `Posted ${date}`, watch: 'watch the video', stands: 'ask if it still stands',
-    frameAlt: what => `A frame from the shop’s video: ${what.toLowerCase()}, with its price sticker`,
-    fromCaption: date => `The shop’s offer, ${date}`,
-    nOf: (n, m) => `${n} of ${m}`, posts: m => `${m} posts`,
     roundName: r => `The Hunt, round, in ${r.name}`,
     roundNote: 'One of the three the shop posted together, asking “which one?”',
     roundAlt: r => `The round hunting carpet in ${r.name}, seen from above`,
@@ -162,6 +161,7 @@ const WORDS = {
     pickAdd: 'Add to my list', pickOut: 'In my list. Take it out',
     listOpen: n => `My list (${n})`, listTitle: 'My list', listSay: 'Send these to the shop in one message and ask what is still there.',
     listSend: 'Send the list on WhatsApp', listEmpty: 'Nothing picked yet. Open a carpet and add it.', takeOut: 'Take out', listClear: 'Empty the list', close: 'Close',
+    version: v => `Version ${v}`, whatsNew: 'What is new',
   },
   ar: {
     dir: 'rtl', locale: 'ar-LB-u-nu-latn', month: 'long', other: 'en', otherName: 'English',
@@ -171,10 +171,6 @@ const WORDS = {
     likeIt: (where, date) => `لم يُعلن سعرها؛ واحدة تشبهها في ${where}، ${date}`,
     postedIn: (date, where) => `أُعلن في ${date}، في ${where}`,
     askAbout: 'اسألوا عن هذه', closer: 'شاهدوها عن قرب',
-    posted: date => `نُشر في ${date}`, watch: 'شاهدوا الفيديو', stands: 'اسألوا إن كان العرض قائماً',
-    frameAlt: what => `لقطة من فيديو المحل: ${what}، وعليها ملصق السعر`,
-    fromCaption: date => `عرض المحل، ${date}`,
-    nOf: (n, m) => `${n} من ${m}`, posts: m => `${m} منشوراً`,
     roundName: r => `رحلة صيد مدوّرة، ${r.ar}`,
     roundNote: 'واحدة من الثلاث التي نشرها المحل معاً وسأل: <span dir="ltr" lang="en">“which one?”</span>',
     roundAlt: r => `سجادة رحلة الصيد المدوّرة، ${r.ar}، كما تُرى من فوق`,
@@ -199,6 +195,7 @@ const WORDS = {
     pickAdd: 'أضيفوها إلى قائمتي', pickOut: 'في قائمتي. أزيلوها',
     listOpen: n => `قائمتي (${n})`, listTitle: 'قائمتي', listSay: 'أرسلوا هذه السجادات إلى المحل في رسالة واحدة واسألوا عمّا بقي منها.',
     listSend: 'أرسلوا القائمة على واتساب', listEmpty: 'لم تختاروا شيئاً بعد. افتحوا سجادة وأضيفوها.', takeOut: 'إزالة', listClear: 'أفرغوا القائمة', close: 'إغلاق',
+    version: v => `الإصدار ${v}`, whatsNew: 'ما الجديد',
 
     carpets: {
       'navy-hunt': ['رحلة صيد، كحلي', 'فرسان وغزلان وأسود على أرضية كحلية كالليل، داخل إطار ذهبي.'],
@@ -237,14 +234,12 @@ const WORDS = {
     },
 
     page: [
-      ['.skip', 'انتقلوا إلى الأسعار'],
-      ['.bar nav a[href="#prices"]', 'الأسعار'], ['.bar nav a[href="#rounds"]', 'المدوّرة'], ['.bar nav a[href="#shelf"]', 'كل السجاد'], ['.bar nav a[href="#visit"]', 'زورونا'],
+      ['.skip', 'انتقلوا إلى السجاد'],
+      ['.bar nav a[href="#rounds"]', 'المدوّرة'], ['.bar nav a[href="#shelf"]', 'كل السجاد'], ['.bar nav a[href="#visit"]', 'زورونا'],
       ['.bar .rug', 'واتساب'],
       ['.hero__say', 'سجاد إيراني من الحرير والصوف، من محل في بير حسن، بيروت. مرّروا الصفحة فتنفرد سجادة فوق الاسم.'],
       ['.hero .rug', 'واتساب <bdi dir="ltr">+961 81 876 007</bdi>'],
       ['.pile__hint', 'مرّروا الصفحة لتنفرد السجادة'],
-      ['.rack__head h2', 'الأسعار كما أعلنها المحل'],
-      ['.rack__head h2 + p', 'هذه الأسعار الاثنا عشر أعلنها المحل نفسه في منشوراته على تيك توك، ولكل سعر تاريخه. وحيث يظهر ملصق سعر في الصورة، فهو من وضع المحل.'],
       ['.rounds__text h2', 'رحلة الصيد، مدوّرة. أيّ واحدة؟'],
       ['.rounds__text h2 + p', 'نشر المحل هذه الثلاث معاً وسأل السؤال نفسه. اختاروا لوناً فتتدحرج السجادة إليكم.'],
       ['.rounds__text > .rug', 'اسألوا عن المدوّرة'],
@@ -268,7 +263,7 @@ const WORDS = {
     labels: [
       ['.view__clip video', 'aria-label', 'فيديو المحل لهذه السجادة'],
       ['.mark', 'aria-label', 'حرير كاشان، العودة إلى أعلى الصفحة'], ['.bar nav', 'aria-label', 'الأقسام'], ['#pile', 'aria-label', 'السجاد، واحدة واحدة'],
-      ['[data-turn="-1"]', 'aria-label', 'السعر السابق'], ['[data-turn="1"]', 'aria-label', 'السعر التالي'], ['.rounds__pick', 'aria-label', 'اللون'],
+      ['.rounds__pick', 'aria-label', 'اللون'],
       ['.light__cloth img', 'alt', 'لقطة قريبة لسجادة بوردو: كل زهرة فيها بعرض عقد قليلة'], ['.home__strip', 'aria-label', 'صور الغرف والمقاطع'],
       ['[data-step="-1"]', 'aria-label', 'السجادة السابقة'], ['[data-step="1"]', 'aria-label', 'السجادة التالية'],
     ],

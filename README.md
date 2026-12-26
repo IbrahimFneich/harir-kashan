@@ -20,9 +20,9 @@ The site is in English and Arabic. The button in the bar names the other languag
 
 - First visit: it follows the phone's own language. After that it remembers the last choice.
 - To send someone a link in one language: add `?lang=ar` or `?lang=en` to the address.
-- In Arabic the whole layout is mirrored: name on the right, price on the left, the rack hangs from the right, arrows point the other way.
+- In Arabic the whole layout is mirrored: name on the right, price on the left, arrows point the other way.
 - Every Arabic line is in `data.js`, in `WORDS.ar`: `page` (the fixed lines), `carpets` (names and notes), `terms` (kinds, sizes, picture descriptions).
-- Arabic on the site is standard Arabic: no dialect, no emoji. The shop's captions are not shown as typed; each posted price has a plain line in both languages (`say` in `POSTED`). The captions as the shop typed them are kept in `source/tiktok-captions.json`.
+- Arabic on the site is standard Arabic: no dialect, no emoji. The shop's captions are not shown as typed. The captions as the shop typed them are kept in `source/tiktok-captions.json`.
 - Messages sent to the shop on WhatsApp are always in standard Arabic.
 
 ## The big catalogue, the size guide and the pick list
@@ -39,7 +39,6 @@ Everything the page says is in `data.js`.
 
 - `CARPETS`: one line per carpet. `price: null` shows "Ask the price". To give a carpet a price, write
   `price: { amount: 150, posted: '2026-12-24', where: 'the shop', url: '' }`.
-- `POSTED`: the twelve prices on the rack, each with a plain line in English and Arabic (`say`) and the link to its video.
 - `SHOP`: phone, WhatsApp number, address, links.
 
 ## What is real and what is not
@@ -49,7 +48,6 @@ Everything the page says is in `data.js`.
 | The catalogue stills | Frames of the shop's own TikTok videos (lower part of the frame). Date, price, size and kind come from the video's caption and nowhere else; the colour family is worked out from the picture |
 | 15 of the 19 carpets | The shop's Instagram photos (4 posts and 1 reel cover), flattened by `tools/flatten.py` |
 | The other 4 carpets (HK-16 to HK-19) | One frame each of the shop's reels. In a reel somebody is always holding, folding or standing on the carpet, so the picture is rebuilt: the quarter that lies clear is laid flat and mirrored into the whole carpet, the way the weaving repeats. On the dome, the corner no quarter shows is drawn the way a border turns. The opened carpet says so ("laid flat from one frame of the shop's reel, so small details can differ") and plays a face-free stretch of that reel beside it |
-| The 12 prices on the rack | Prices and dates from the captions of the shop's TikTok videos. The line beside each picture says what the post announced, in plain words; it is not the caption itself. Eight pictures carry the shop's own price sticker; four were cut from a part of the frame without one, because those stickers had emoji or dialect |
 | "Ask the price" on all 19 carpets | No price for these photographed and filmed carpets was found in what was read: the captions of the shop's 611 TikTok videos and of 16 Instagram posts. Two of them (the navy Hunt and the red garden panels) add "one like it is in the shop's 'Only 120$' video of 11 Dec 2026": same kind of carpet, not provably the same piece. The frames I compared are in `source/evidence` |
 | Carpet names and one-line notes | Written for this site from what the photo shows. Two notes quote the shop's captions and say so |
 | Codes HK-01 to HK-19 | Made up for this site, so a WhatsApp message can name a carpet |
@@ -60,15 +58,22 @@ Not on the page because it was not found in those posts: opening hours, a map pi
 ## Files
 
 - `index.html`, `style.css`, `app.js`, `data.js`: the site.
-- `img/c`: flat carpets (`-b` is the underside). `img/p`: stills for the posted prices. `img/room`: rooms and close-ups. `video`: six loops, no face in any (three in the room strip, four beside an opened carpet; the dome's is in both).
+- `img/c`: flat carpets (`-b` is the underside). `img/room`: rooms and close-ups. `video`: six loops, no face in any (three in the room strip, four beside an opened carpet; the dome's is in both).
 - `source/`: the Instagram photos as downloaded, the post captions, and all 611 TikTok captions.
 - `tools/flatten.py source/instagram`: rebuilds `img/c` from the photos and from the four reel frames kept beside them (`reel-*.jpg`). Six more reel carpets were tried and left out: filmed held up, bent or wrinkled, they came out distorted.
   To add one: pick a frame where a quarter of the carpet lies flat and clear, read its corners off a grid, add a `sym` or `quarter` line, and look at the result before keeping it.
-- `tools/media.py <folder>`: rebuilds the stills and loops; it needs the videos downloaded again (their links are in `data.js`).
+- `tools/media.py <folder>`: rebuilds the room photos and the loops; it needs the shop's reels downloaded again (their links are in `data.js`).
 - `tools/floor.py`, `tools/floor_drop.txt`, `floor.js`, `img/f`: the big catalogue (see above).
 - `tools/check.cjs`: walks the site in a hidden browser in both languages, 94 checks (one of them fails on any emoji or dialect word). Run it with Node 20 while the server above is running.
 - `tools/shots.cjs`: screenshots at chosen scroll points (`QUERY='?lang=ar'` in front of the command for Arabic). `tools/filmstrip.cjs` + `tools/strip.py`: the whole page, one screen at a time, on one sheet.
 - `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the brief and the design record.
+
+## Versions and release notes
+
+- The foot of the page shows the version ("Version 1.0.2 · What is new"). It opens a sheet with this version's note in full and every earlier one folded.
+- `VER` and `NOTES` in `data.js` hold them. **Every change that goes live raises `VER` by one and puts its note on top of `NOTES`, in English and Arabic,** in the same pull request. A note says what a visitor can now do or see, in plain words, with no names in it.
+- `tools/check.cjs` fails when the newest note is not for `VER`, when a version is skipped, or when a note is missing a language.
+- Version 1.0.2 took out the rack of twelve posted prices, at the owner's request. A price the shop posted still shows on catalogue stills and in the size guide. The rack and its twelve pictures are in the git history before 1.0.2.
 
 ## Credits
 
@@ -82,11 +87,12 @@ Not on the page because it was not found in those posts: opening hours, a map pi
 - "Ask on WhatsApp" opens WhatsApp with a written message only when the visitor taps it. From there on WhatsApp's own terms apply.
 - The page is hosted on GitHub Pages, which logs the IP address of every visitor for security purposes.
 
-## The four motions
+## The motions
 
 1. **The unroll.** Each carpet is cut into 30 strips hinged to each other; the ones still "in the roll" curl up and back, underside out (`Roller` in `app.js`).
-2. **The rack turn.** The posted prices hang on leaves hinged on one side, like the shop's rack.
-3. **The roll-in.** A round carpet arrives rolling like a wheel.
-4. **The turn to the light.** The close-up gets paler or deeper as the pointer (or the scroll) crosses it.
+2. **The roll-in.** A round carpet arrives rolling like a wheel.
+3. **The turn to the light.** The close-up gets paler or deeper as the pointer (or the scroll) crosses it.
 
-With "reduce motion" on, all four are off and the same content lies in plain lists.
+4. **The throw.** A catalogue still lands a little crooked and settles straight.
+
+With "reduce motion" on, all of them are off and the same content lies in plain lists.
